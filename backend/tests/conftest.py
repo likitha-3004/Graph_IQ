@@ -101,7 +101,7 @@ CATEGORIES = {
     "test_security": "Security",
     "test_p9_regression": "Regression",
     "test_p10_campaigns": "Multi-user and jobs",
-    "test_p10_performance": "Performance", "test_result_cache": "Performance",
+    "test_p10_performance": "Performance", "test_result_cache": "Performance", "test_user_store_snapshot": "Multi-user and jobs",
     "test_ui_contracts": "Backend API",
 }
 _P9_RESULTS: dict = {}

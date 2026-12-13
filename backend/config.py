@@ -90,6 +90,10 @@ class Settings:
     optimizer_cache_ttl: int = 900
     cache_lock_ttl_s: int = 300  # single-flight lock lifetime (expires if its owner dies)
     cache_lock_wait_s: float = 120.0  # how long an identical request waits for the owner
+    # Durable copy of the SQLite user store in a persistent Redis (e.g. Upstash) for hosts
+    # whose disk is wiped on restart. Empty = disabled. See database/snapshot.py.
+    user_store_redis_url: str = ""
+    user_store_snapshot_interval_s: float = 5.0
     # ── computation ────────────────────────────────────────────────────────
     spread_opt_simulations: int = 200
     spread_opt_seed: int = 101
@@ -174,6 +178,10 @@ class Settings:
             problems.append("CACHE_LOCK_TTL_S must be between 5 and 3600")
         if not 0 <= self.cache_lock_wait_s <= 3600:
             problems.append("CACHE_LOCK_WAIT_S must be between 0 and 3600")
+        if self.user_store_redis_url and urlparse(self.user_store_redis_url).scheme not in ("redis", "rediss"):
+            problems.append("USER_STORE_REDIS_URL must start with redis:// or rediss://")
+        if not 1 <= self.user_store_snapshot_interval_s <= 300:
+            problems.append("USER_STORE_SNAPSHOT_INTERVAL_S must be between 1 and 300")
         if not 0.1 <= self.redis_timeout_s <= 10:
             problems.append("REDIS_TIMEOUT_S must be between 0.1 and 10")
         if not 1 <= self.job_workers <= 16:
@@ -219,6 +227,8 @@ class Settings:
             optimizer_cache_ttl=_int("OPTIMIZER_CACHE_TTL", e("OPTIMIZER_CACHE_TTL"), d.optimizer_cache_ttl),
             cache_lock_ttl_s=_int("CACHE_LOCK_TTL_S", e("CACHE_LOCK_TTL_S"), d.cache_lock_ttl_s),
             cache_lock_wait_s=float(e("CACHE_LOCK_WAIT_S", d.cache_lock_wait_s)),
+            user_store_redis_url=e("USER_STORE_REDIS_URL", "").strip(),
+            user_store_snapshot_interval_s=float(e("USER_STORE_SNAPSHOT_INTERVAL_S", d.user_store_snapshot_interval_s)),
             spread_opt_simulations=_int("SPREAD_OPT_SIMULATIONS", e("SPREAD_OPT_SIMULATIONS"), d.spread_opt_simulations),
             spread_opt_seed=_int("SPREAD_OPT_SEED", e("SPREAD_OPT_SEED"), d.spread_opt_seed),
             spread_eval_simulations=_int("SPREAD_EVAL_SIMULATIONS", e("SPREAD_EVAL_SIMULATIONS"), d.spread_eval_simulations),

@@ -124,6 +124,8 @@ Startup fails with a clear `ConfigError` (never a stack trace containing values)
 | `OPTIMIZER_CACHE_TTL` | `900` | Optimizer/comparison result lifetime, 60–604800 s. Keys are versioned, so this only bounds memory. |
 | `CACHE_LOCK_TTL_S` | `300` | Single-flight lock lifetime, 5–3600 s (a crashed owner's lock expires). |
 | `CACHE_LOCK_WAIT_S` | `120` | How long an identical request waits for another worker's result, 0–3600 s, before computing itself. |
+| `USER_STORE_REDIS_URL` | empty | Persistent Redis (e.g. Upstash, `rediss://…`, eviction off) that keeps a copy of the SQLite user store so accounts, campaigns and runs survive restarts on hosts with an ephemeral disk. Empty disables it. |
+| `USER_STORE_SNAPSHOT_INTERVAL_S` | `5` | How often (1–300 s) the store is checked for changes and re-uploaded. |
 | `REDIS_KEY_PREFIX` | `graphiq` | Namespace when several deployments share a Redis. |
 | `JOB_WORKERS` | `2` | Background-job threads per worker, 1–16. |
 | `MAX_CONCURRENT_OPTIMIZATIONS` | `2` | Synchronous optimizations running at once per worker, 1–32. Further requests wait. |
@@ -295,3 +297,15 @@ The analytics are not put in Redis: they are already served from memory in a few
 * **Concurrency:** identical requests that arrive together compute once. A per-key lock serialises threads within a worker. Across workers, a Redis lock (`SET NX PX` with an owner token, released by compare-and-delete) coordinates them. Waiters take the stored result, or compute themselves after `CACHE_LOCK_WAIT_S`, or as soon as a crashed owner's lock expires.
 * **Failures:** a Redis error is never a hit. Connection, serialization, invalidation and lock errors are counted separately, and the request is computed normally.
 * **Observability:** `GET /api/v1/cache/stats` and `GET /api/v1/cache/health` (signed-in users) report per-worker counters: requests, hits, misses, hit ratio, bypasses, stores, errors by category, Redis latency p50/p95, single-flight waits, and computation time saved. They never report connection details or cache contents.
+
+
+## Durable user store on hosts with an ephemeral disk
+
+Render's free web services discard the filesystem on every restart, redeploy and spin-down, so the SQLite user store (`USER_DB_PATH`) would start empty each time and registered users would be unable to log in. Set `USER_STORE_REDIS_URL` to a persistent Redis, such as an Upstash free database with eviction turned off. It must be a different instance from the result cache, which evicts keys.
+
+* **Startup:** if the local database file does not exist, the last snapshot is downloaded, its SHA-256 and SQLite integrity are checked, and it is written in place before the store opens. An existing local file is never overwritten.
+* **While running:** every `USER_STORE_SNAPSHOT_INTERVAL_S` seconds the database and its WAL are checked for changes. A consistent copy is then taken with SQLite's backup API, compressed, and uploaded only if its content changed. A final upload happens on graceful shutdown (SIGTERM).
+* **Failure safety:** if the snapshot cannot be read at startup (Redis unreachable, or the data is corrupt), the service starts with an empty store and uploads nothing for the life of that process, so the saved copy is never replaced by an empty one. Upload failures are retried on the next change.
+* **Window:** a hard crash can lose at most the changes from the last few seconds.
+* **Keys:** `<REDIS_KEY_PREFIX>:userstore:v1:data` (compressed bytes) and `:meta` (sha256, size, saved_at). The snapshot holds bcrypt password hashes and email addresses, so use a TLS (`rediss://`) URL and keep it secret.
+* **Status:** `GET /api/v1/cache/health` reports `user_store_backup` (restore result, upload count, last save time; never the URL's credentials).

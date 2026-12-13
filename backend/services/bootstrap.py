@@ -17,6 +17,7 @@ from __future__ import annotations
 from config import Settings
 from database import UserRepository, UserStoreError
 from database.graph_repository import load_dataset
+from database.snapshot import UserStoreSnapshot
 from graphiq_analytics import AnalyticsConfig, AnalyticsStore
 from graphiq_analytics.metrics_cache import MetricsCache, cache_key
 from graphiq_engine import ENGINE_VERSION, SpreadCache, SpreadEngine, model_from_env
@@ -134,7 +135,15 @@ def state_digest(state: AppState) -> str:
 
 def build_state(settings: Settings) -> AppState:
     state = AppState(settings=settings)
+    if settings.user_store_redis_url:
+        # Restore the user store before it is opened (hosts whose disk is wiped on restart).
+        state.user_snapshot = UserStoreSnapshot(settings.user_store_redis_url, settings.user_db_path,
+                                                interval_s=settings.user_store_snapshot_interval_s,
+                                                key_prefix=settings.redis_key_prefix)
+        state.user_snapshot.restore()
     init_users(state)
+    if state.user_snapshot is not None:
+        state.user_snapshot.start()
     state.redis = connect_redis(settings)
     state.result_cache = ResultCache(state.redis, prefix=settings.redis_key_prefix,
                                      ttl_seconds=settings.optimizer_cache_ttl,
@@ -150,6 +159,8 @@ def shutdown_state(state: AppState) -> None:
         if state.jobs is not None:
             state.jobs.shutdown()
     finally:
+        if state.user_snapshot is not None:
+            state.user_snapshot.stop()  # final snapshot of the user store
         close_redis(state.redis)
         state.redis = None
         log.info("GraphIQ state released.")

@@ -21,6 +21,7 @@ class AppState:
     users: Any = None  # database.UserRepository
     redis: Any = None
     result_cache: Any = None  # services.result_cache.ResultCache (optimizer results)
+    user_snapshot: Any = None  # database.snapshot.UserStoreSnapshot (durable user store copy)
     bundle: Any = None  # graphiq_data.DatasetBundle
     engine: Any = None  # graphiq_engine.SpreadEngine
     analytics: Any = None  # graphiq_analytics.AnalyticsStore

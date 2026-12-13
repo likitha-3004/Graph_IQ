@@ -39,7 +39,9 @@ def stats(state: AppState) -> CacheStatsResponse:
         configuration={"optimizer_cache_ttl_s": s.optimizer_cache_ttl, "spread_cache_ttl_s": s.spread_cache_ttl,
                        "cache_lock_ttl_s": s.cache_lock_ttl_s, "cache_lock_wait_s": s.cache_lock_wait_s,
                        "redis_timeout_s": s.redis_timeout_s, "key_prefix": s.redis_key_prefix,
-                       "dataset_hash": state.engine.dataset_hash if state.engine is not None else None},
+                       "dataset_hash": state.engine.dataset_hash if state.engine is not None else None,
+                       "user_store_backup": state.user_snapshot.stats() if state.user_snapshot is not None
+                       else {"enabled": False}},
     )
 
 
