@@ -548,6 +548,9 @@ class OptimizationResponse(ResponseModel):
     details: Dict[str, Any]
     message: Optional[str] = None
     deprecated_path: Optional[str] = None
+    # True when this exact result was served from the Redis result cache; execution_time_ms
+    # and evaluation.evaluation_time_ms then describe the original computation.
+    cached: bool = False
 
 
 class CompareResponse(ResponseModel):
@@ -858,3 +861,24 @@ class JobSummary(ResponseModel):
 class JobListResponse(ResponseModel):
     count: int
     items: List[JobSummary]
+
+
+# ── cache observability ──────────────────────────────────────────────────
+class CacheHealthResponse(ResponseModel):
+    enabled: bool  # REDIS_ENABLED
+    status: Literal["disabled", "connected", "unavailable"]
+    ping_ms: Optional[float] = None
+    metrics_cache: Dict[str, Any]  # graph metrics: versioned disk cache + in-memory store
+
+
+class CacheStatsResponse(ResponseModel):
+    health: CacheHealthResponse
+    optimizer_results: Dict[str, Any]
+    spread_results: Dict[str, Any]
+    configuration: Dict[str, Any]
+
+
+class CacheInvalidateResponse(ResponseModel):
+    scope: str
+    deleted: Dict[str, Optional[int]]  # None: Redis failed for that scope
+    redis: Literal["disabled", "connected", "unavailable"]

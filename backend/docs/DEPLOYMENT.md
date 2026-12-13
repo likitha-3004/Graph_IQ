@@ -11,14 +11,14 @@ browser ──► frontend (Next.js standalone, :3000)
             backend (uvicorn, N workers, :8000)
                ├─ in-memory NetworkX graph (one copy per worker, built from the CSVs)
                ├─ SQLite  /app/data/graphiq.db  (users, revoked tokens, jobs; shared by all workers)
-               └─ redis   (optional spread-result cache)
+               └─ redis   (optional cache: Monte Carlo spreads and optimizer/comparison results)
 ```
 
 | Service | Purpose | Required | Persistent data |
 |---|---|---|---|
 | `backend` | FastAPI API: auth, graph analytics, optimisers, Monte Carlo, NLP | yes | `graphiq_data` volume (SQLite) |
 | `frontend` | Dashboard. The only thing the browser talks to; it proxies the API, so browser calls are same-origin | yes | none |
-| `redis` | Caches Monte Carlo spread estimates between requests and workers. Compose profile `cache` | no | none (cache only: no AOF, no RDB) |
+| `redis` | Caches Monte Carlo spread estimates and optimizer/comparison results between requests and workers. Compose profile `cache` | no | none (cache only: no AOF, no RDB) |
 
 Nothing waits for Redis. If it is not running, or goes away mid-request, the backend computes without it and returns identical results, just slower.
 
@@ -120,7 +120,10 @@ Startup fails with a clear `ConfigError` (never a stack trace containing values)
 | `REDIS_USERNAME` / `REDIS_PASSWORD` | *(empty)* | ACL user and password. Compose passes `REDIS_PASSWORD` from `./.env`. |
 | `REDIS_SSL` | `false` | TLS to Redis. |
 | `REDIS_TIMEOUT_S` | `1.0` | Connect and socket timeout, 0.1–10 s. |
-| `SPREAD_CACHE_TTL` | `3600` | Cache entry lifetime, 60–604800 s. |
+| `SPREAD_CACHE_TTL` | `3600` | Monte Carlo cache entry lifetime, 60–604800 s. |
+| `OPTIMIZER_CACHE_TTL` | `900` | Optimizer/comparison result lifetime, 60–604800 s. Keys are versioned, so this only bounds memory. |
+| `CACHE_LOCK_TTL_S` | `300` | Single-flight lock lifetime, 5–3600 s (a crashed owner's lock expires). |
+| `CACHE_LOCK_WAIT_S` | `120` | How long an identical request waits for another worker's result, 0–3600 s, before computing itself. |
 | `REDIS_KEY_PREFIX` | `graphiq` | Namespace when several deployments share a Redis. |
 | `JOB_WORKERS` | `2` | Background-job threads per worker, 1–16. |
 | `MAX_CONCURRENT_OPTIMIZATIONS` | `2` | Synchronous optimizations running at once per worker, 1–32. Further requests wait. |
@@ -271,3 +274,24 @@ Run in a clean environment: fresh copy, empty database, 2 workers, password-prot
 | `docker compose config` | Valid, with and without the `cache` profile |
 
 **Not run here:** `docker compose up` itself. The build environment's network policy blocks pulls from Docker Hub, so the base images (`python:3.11-slim`, `node:22-alpine`, `redis:7-alpine`) could not be fetched. Everything the images run was exercised directly, as listed above. Run `docker compose --profile cache up -d --build` once on a machine with registry access, then repeat the `/ready` and register/login checks.
+
+
+## Result caching (Redis)
+
+What is cached, and where:
+
+| Result | Where | Key / version | Lifetime |
+|---|---|---|---|
+| Graph, PageRank, betweenness, closeness, degree, Louvain | In memory per worker, plus the versioned disk metrics cache (`METRICS_CACHE_DIR`) | dataset fingerprint, analytics config hash, engine version, probability model | until the dataset or configuration changes |
+| Monte Carlo spread (`/evaluate/monte-carlo`, `/evaluate/marginal-gain`, optimizer evaluation) | Redis | `graphiq:spread:<engine>:<dataset>:<model>:<method>:<simulations>:<seed>:<seed-set hash>` | `SPREAD_CACHE_TTL` |
+| Optimizer portfolio (every `/optimize*` endpoint, comparison per algorithm, campaign runs) | Redis | `graphiq:v1:optimizer:<dataset>:<model>:<engine>:<code hash>:<algorithm>:<sha256 of the inputs>` | `OPTIMIZER_CACHE_TTL` |
+
+The analytics are not put in Redis: they are already served from memory in a few milliseconds.
+
+* **Inputs in the optimizer key:** the whole request (budget, filters, max seeds, locked seeds, active_only, algorithm options), the optimizer and evaluation worlds (simulation counts and seeds) and the analytics state digest. The code hash covers `graphiq_opt`, `graphiq_engine`, `graphiq_analytics`, the optimization service and the response models.
+* **Invalidation:** a new dataset, probability model, engine version or code version selects a new namespace on restart, and old entries expire by TTL. To clear entries explicitly, an admin can call `POST /api/admin/cache/invalidate` with `{"scope": "optimizer" | "spread" | "all"}`. This uses SCAN + UNLINK on GraphIQ keys only and never flushes the database.
+* **Fresh computation:** send `"use_cache": false` in any optimizer, comparison, Monte Carlo or marginal-gain request. Results are deterministic for identical inputs; a fresh run with the same `random_seed` reproduces the cached numbers. Use a different `random_seed` for an independent Monte Carlo experiment.
+* **Responses:** `cached: true` marks a result served from the cache. `execution_time_ms` then reports the original computation time.
+* **Concurrency:** identical requests that arrive together compute once. A per-key lock serialises threads within a worker. Across workers, a Redis lock (`SET NX PX` with an owner token, released by compare-and-delete) coordinates them. Waiters take the stored result, or compute themselves after `CACHE_LOCK_WAIT_S`, or as soon as a crashed owner's lock expires.
+* **Failures:** a Redis error is never a hit. Connection, serialization, invalidation and lock errors are counted separately, and the request is computed normally.
+* **Observability:** `GET /api/v1/cache/stats` and `GET /api/v1/cache/health` (signed-in users) report per-worker counters: requests, hits, misses, hit ratio, bypasses, stores, errors by category, Redis latency p50/p95, single-flight waits, and computation time saved. They never report connection details or cache contents.

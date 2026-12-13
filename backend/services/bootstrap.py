@@ -31,6 +31,7 @@ from utils.logging import get_logger
 
 from . import auth_service
 from .optimization_service import JobRunner
+from .result_cache import ResultCache
 
 log = get_logger("bootstrap")
 
@@ -135,6 +136,9 @@ def build_state(settings: Settings) -> AppState:
     state = AppState(settings=settings)
     init_users(state)
     state.redis = connect_redis(settings)
+    state.result_cache = ResultCache(state.redis, prefix=settings.redis_key_prefix,
+                                     ttl_seconds=settings.optimizer_cache_ttl,
+                                     lock_ttl_s=settings.cache_lock_ttl_s, lock_wait_s=settings.cache_lock_wait_s)
     init_graph(state)
     state.jobs = JobRunner(state, settings.job_workers)
     return state

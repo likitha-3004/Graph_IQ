@@ -75,6 +75,7 @@ class CampaignRequest(RequestModel):
     locked_seed_ids: List[str] = Field(default_factory=list, max_length=50,
                                        description="creators every portfolio must contain; paid from the budget")
     active_only: bool = Field(default=True, description="False also makes inactive accounts eligible")
+    use_cache: bool = Field(default=True, description="false: skip the cached result and compute afresh (the fresh result replaces the cached one). Results are deterministic for identical inputs, so a cached and a fresh result are equal")
 
     @field_validator("locked_seed_ids")
     @classmethod
@@ -100,6 +101,7 @@ class MonteCarloRequest(RequestModel):
     seed_ids: List[SeedId] = Field(min_length=1, max_length=1000)
     num_simulations: int = Field(default=MAX_SIMULATIONS, ge=MIN_SIMULATIONS, le=MAX_SIMULATIONS)
     random_seed: int = Field(default=2026, ge=0, le=2**32 - 1)
+    use_cache: bool = Field(default=True, description="false: skip the cached spread and recompute it. The same random_seed reproduces the same worlds; use a different random_seed for an independent experiment")
 
     @field_validator("seed_ids")
     @classmethod
@@ -114,6 +116,7 @@ class MarginalGainRequest(RequestModel):
     candidate_id: str = Field(min_length=1, max_length=100)
     num_simulations: int = Field(default=MAX_SIMULATIONS, ge=MIN_SIMULATIONS, le=MAX_SIMULATIONS)
     random_seed: int = Field(default=2026, ge=0, le=2**32 - 1)
+    use_cache: bool = Field(default=True, description="false: skip the cached spread and recompute it. The same random_seed reproduces the same worlds; use a different random_seed for an independent experiment")
 
 
 # ── NLP (campaign relevance) ──────────────────────────────────────────────
@@ -254,3 +257,9 @@ class CampaignPortfolioRequest(RequestModel):
 
 class CampaignCompareRequest(RequestModel):
     algorithms: Optional[List[AlgorithmKey]] = Field(default=None, min_length=1)
+
+
+# ── cache administration ──────────────────────────────────────────────────
+class CacheInvalidateRequest(RequestModel):
+    scope: Literal["optimizer", "spread", "all"] = Field(
+        default="all", description="optimizer: portfolio/comparison results; spread: Monte Carlo results; all: both")

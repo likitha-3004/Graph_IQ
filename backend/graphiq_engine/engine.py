@@ -498,13 +498,18 @@ class SpreadEngine:
         idx = self.cg.to_index(seed_ids)
         method = "live_edge_monte_carlo"
         key = self.cache_key(seed_ids, simulations, random_seed, method)
-        if use_cache and self.cache is not None:
-            hit = self.cache.get(key)
-            if hit is not None:
-                return SpreadResult.from_dict(hit)
+        if self.cache is not None:
+            if use_cache:
+                hit = self.cache.get(key)
+                if hit is not None:
+                    return SpreadResult.from_dict(hit)
+            else:
+                # Fresh computation requested: skip the read. The result is a
+                # deterministic function of the key, so it still refreshes the entry.
+                self.cache.bypassed += 1
         sizes = self.worlds(simulations, random_seed).reach_counts(idx)
         res = self._result(seed_ids, sizes, simulations, random_seed, method)
-        if use_cache and self.cache is not None:
+        if self.cache is not None:
             self.cache.set(key, res.to_dict())
         return res
 

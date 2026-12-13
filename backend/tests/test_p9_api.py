@@ -41,6 +41,8 @@ def cases(ids, job_id):
         ("GET", "/health"): {}, ("GET", "/ready"): {},
         ("GET", "/api/v1/dataset/metadata"): {}, ("GET", "/api/v1/dataset/validation"): {},
         ("GET", "/api/v1/graph/stats"): {}, ("GET", "/api/v1/niches"): {}, ("GET", "/api/v1/engine/info"): {},
+        ("GET", "/api/v1/cache/stats"): {}, ("GET", "/api/v1/cache/health"): {},
+        ("POST", "/api/admin/cache/invalidate"): {"json": {"scope": "all"}},
         ("POST", "/api/auth/login"): {"data": {"username": "admin", "password": "test-admin-pass"}},
         ("POST", "/api/auth/register"): {"json": {"username": "p9_route_user", "email": "p9r@example.com",
                                                   "password": "RouteTest2026"}},

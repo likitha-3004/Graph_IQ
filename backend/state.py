@@ -20,6 +20,7 @@ class AppState:
     settings: Settings
     users: Any = None  # database.UserRepository
     redis: Any = None
+    result_cache: Any = None  # services.result_cache.ResultCache (optimizer results)
     bundle: Any = None  # graphiq_data.DatasetBundle
     engine: Any = None  # graphiq_engine.SpreadEngine
     analytics: Any = None  # graphiq_analytics.AnalyticsStore

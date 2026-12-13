@@ -85,6 +85,11 @@ class Settings:
     redis_timeout_s: float = 1.0
     redis_key_prefix: str = "graphiq"
     spread_cache_ttl: int = 3600
+    # Optimizer/comparison results (deterministic per input; keys are versioned by
+    # dataset, probability model, engine and code, so the TTL only bounds memory).
+    optimizer_cache_ttl: int = 900
+    cache_lock_ttl_s: int = 300  # single-flight lock lifetime (expires if its owner dies)
+    cache_lock_wait_s: float = 120.0  # how long an identical request waits for the owner
     # ── computation ────────────────────────────────────────────────────────
     spread_opt_simulations: int = 200
     spread_opt_seed: int = 101
@@ -163,6 +168,12 @@ class Settings:
             problems.append("CORS_ORIGINS must be set in production")
         if not MIN_CACHE_TTL <= self.spread_cache_ttl <= MAX_CACHE_TTL:
             problems.append(f"SPREAD_CACHE_TTL must be between {MIN_CACHE_TTL} and {MAX_CACHE_TTL} seconds")
+        if not MIN_CACHE_TTL <= self.optimizer_cache_ttl <= MAX_CACHE_TTL:
+            problems.append(f"OPTIMIZER_CACHE_TTL must be between {MIN_CACHE_TTL} and {MAX_CACHE_TTL} seconds")
+        if not 5 <= self.cache_lock_ttl_s <= 3600:
+            problems.append("CACHE_LOCK_TTL_S must be between 5 and 3600")
+        if not 0 <= self.cache_lock_wait_s <= 3600:
+            problems.append("CACHE_LOCK_WAIT_S must be between 0 and 3600")
         if not 0.1 <= self.redis_timeout_s <= 10:
             problems.append("REDIS_TIMEOUT_S must be between 0.1 and 10")
         if not 1 <= self.job_workers <= 16:
@@ -205,6 +216,9 @@ class Settings:
             redis_timeout_s=float(e("REDIS_TIMEOUT_S", d.redis_timeout_s)),
             redis_key_prefix=e("REDIS_KEY_PREFIX", d.redis_key_prefix),
             spread_cache_ttl=_int("SPREAD_CACHE_TTL", e("SPREAD_CACHE_TTL"), d.spread_cache_ttl),
+            optimizer_cache_ttl=_int("OPTIMIZER_CACHE_TTL", e("OPTIMIZER_CACHE_TTL"), d.optimizer_cache_ttl),
+            cache_lock_ttl_s=_int("CACHE_LOCK_TTL_S", e("CACHE_LOCK_TTL_S"), d.cache_lock_ttl_s),
+            cache_lock_wait_s=float(e("CACHE_LOCK_WAIT_S", d.cache_lock_wait_s)),
             spread_opt_simulations=_int("SPREAD_OPT_SIMULATIONS", e("SPREAD_OPT_SIMULATIONS"), d.spread_opt_simulations),
             spread_opt_seed=_int("SPREAD_OPT_SEED", e("SPREAD_OPT_SEED"), d.spread_opt_seed),
             spread_eval_simulations=_int("SPREAD_EVAL_SIMULATIONS", e("SPREAD_EVAL_SIMULATIONS"), d.spread_eval_simulations),

@@ -16,10 +16,11 @@ def _known(state: AppState, ids: List[str]) -> None:
         raise InvalidInput(f"Unknown influencer ids: {unknown[:20]}")
 
 
-def monte_carlo(state: AppState, seed_ids: List[str], simulations: int, random_seed: int) -> MonteCarloResponse:
+def monte_carlo(state: AppState, seed_ids: List[str], simulations: int, random_seed: int,
+                use_cache: bool = True) -> MonteCarloResponse:
     _known(state, seed_ids)
     try:
-        res = state.engine.expected_spread(seed_ids, simulations, random_seed)
+        res = state.engine.expected_spread(seed_ids, simulations, random_seed, use_cache=use_cache)
     except UnknownSeedError as exc:  # pragma: no cover - checked above
         raise InvalidInput(str(exc)) from exc
     d = res.to_dict()
@@ -39,10 +40,10 @@ def monte_carlo(state: AppState, seed_ids: List[str], simulations: int, random_s
 
 
 def marginal_gain(state: AppState, seed_ids: List[str], candidate: str, simulations: int,
-                  random_seed: int) -> MarginalGainResponse:
+                  random_seed: int, use_cache: bool = True) -> MarginalGainResponse:
     _known(state, list(seed_ids) + [candidate])
-    base = state.engine.expected_spread(seed_ids, simulations, random_seed)
-    with_v = state.engine.expected_spread(list(seed_ids) + [candidate], simulations, random_seed)
+    base = state.engine.expected_spread(seed_ids, simulations, random_seed, use_cache=use_cache)
+    with_v = state.engine.expected_spread(list(seed_ids) + [candidate], simulations, random_seed, use_cache=use_cache)
     return MarginalGainResponse(
         seed_ids=base.seed_ids, candidate_id=candidate, spread_without=round(base.expected_spread, 4),
         spread_with=round(with_v.expected_spread, 4),

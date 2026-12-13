@@ -811,6 +811,78 @@
         }
       }
     },
+    "/api/admin/cache/invalidate": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Invalidate Cache",
+        "description": "Delete cached optimizer and/or Monte Carlo results (SCAN + UNLINK on GraphIQ keys only;\nthe Redis database is never flushed). Not needed after a dataset, probability-model or code\nchange: those select a new key namespace automatically. Admin only.",
+        "operationId": "invalidate_cache_api_admin_cache_invalidate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CacheInvalidateRequest",
+                "default": {
+                  "scope": "all"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheInvalidateResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired or revoked token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed (disabled account or role)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Graph not loaded or a backing store is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input (validation error)"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/campaigns": {
       "get": {
         "tags": [
@@ -4508,6 +4580,120 @@
           }
         ]
       }
+    },
+    "/api/v1/cache/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Cache Health",
+        "description": "Redis status for the result caches (disabled, connected or unavailable) and the\ngraph-metrics cache source. No connection details are returned.",
+        "operationId": "cache_health_api_v1_cache_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheHealthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired or revoked token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed (disabled account or role)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Graph not loaded or a backing store is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cache/stats": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Cache Stats",
+        "description": "Per-worker cache counters: requests, hits, misses, hit ratio, bypasses, errors by\ncategory (connection, serialization, invalidation, lock), Redis latency, single-flight\nwaits and the computation time saved by hits. Counters reset when the worker restarts.",
+        "operationId": "cache_stats_api_v1_cache_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheStatsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired or revoked token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed (disabled account or role)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Graph not loaded or a backing store is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -4788,6 +4974,131 @@
           "password"
         ],
         "title": "Body_login_api_auth_login_post"
+      },
+      "CacheHealthResponse": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "connected",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "ping_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ping Ms"
+          },
+          "metrics_cache": {
+            "type": "object",
+            "title": "Metrics Cache"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled",
+          "status",
+          "metrics_cache"
+        ],
+        "title": "CacheHealthResponse"
+      },
+      "CacheInvalidateRequest": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "optimizer",
+              "spread",
+              "all"
+            ],
+            "title": "Scope",
+            "description": "optimizer: portfolio/comparison results; spread: Monte Carlo results; all: both",
+            "default": "all"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CacheInvalidateRequest"
+      },
+      "CacheInvalidateResponse": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "deleted": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Deleted"
+          },
+          "redis": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "connected",
+              "unavailable"
+            ],
+            "title": "Redis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scope",
+          "deleted",
+          "redis"
+        ],
+        "title": "CacheInvalidateResponse"
+      },
+      "CacheStatsResponse": {
+        "properties": {
+          "health": {
+            "$ref": "#/components/schemas/CacheHealthResponse"
+          },
+          "optimizer_results": {
+            "type": "object",
+            "title": "Optimizer Results"
+          },
+          "spread_results": {
+            "type": "object",
+            "title": "Spread Results"
+          },
+          "configuration": {
+            "type": "object",
+            "title": "Configuration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "health",
+          "optimizer_results",
+          "spread_results",
+          "configuration"
+        ],
+        "title": "CacheStatsResponse"
       },
       "CampaignCompareRequest": {
         "properties": {
@@ -5754,6 +6065,12 @@
             "title": "Active Only",
             "description": "False also makes inactive accounts eligible",
             "default": true
+          },
+          "use_cache": {
+            "type": "boolean",
+            "title": "Use Cache",
+            "description": "false: skip the cached result and compute afresh (the fresh result replaces the cached one). Results are deterministic for identical inputs, so a cached and a fresh result are equal",
+            "default": true
           }
         },
         "additionalProperties": false,
@@ -6714,6 +7031,12 @@
             "type": "boolean",
             "title": "Active Only",
             "description": "False also makes inactive accounts eligible",
+            "default": true
+          },
+          "use_cache": {
+            "type": "boolean",
+            "title": "Use Cache",
+            "description": "false: skip the cached result and compute afresh (the fresh result replaces the cached one). Results are deterministic for identical inputs, so a cached and a fresh result are equal",
             "default": true
           },
           "algorithms": {
@@ -8170,6 +8493,12 @@
             "minimum": 0.0,
             "title": "Random Seed",
             "default": 2026
+          },
+          "use_cache": {
+            "type": "boolean",
+            "title": "Use Cache",
+            "description": "false: skip the cached spread and recompute it. The same random_seed reproduces the same worlds; use a different random_seed for an independent experiment",
+            "default": true
           }
         },
         "additionalProperties": false,
@@ -8259,6 +8588,12 @@
             "minimum": 0.0,
             "title": "Random Seed",
             "default": 2026
+          },
+          "use_cache": {
+            "type": "boolean",
+            "title": "Use Cache",
+            "description": "false: skip the cached spread and recompute it. The same random_seed reproduces the same worlds; use a different random_seed for an independent experiment",
+            "default": true
           }
         },
         "additionalProperties": false,
@@ -9175,6 +9510,11 @@
               }
             ],
             "title": "Deprecated Path"
+          },
+          "cached": {
+            "type": "boolean",
+            "title": "Cached",
+            "default": false
           }
         },
         "additionalProperties": false,

@@ -266,6 +266,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/cache/invalidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Invalidate Cache
+         * @description Delete cached optimizer and/or Monte Carlo results (SCAN + UNLINK on GraphIQ keys only;
+         *     the Redis database is never flushed). Not needed after a dataset, probability-model or code
+         *     change: those select a new key namespace automatically. Admin only.
+         */
+        post: operations["invalidate_cache_api_admin_cache_invalidate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/campaigns": {
         parameters: {
             query?: never;
@@ -1050,6 +1072,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cache/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cache Health
+         * @description Redis status for the result caches (disabled, connected or unavailable) and the
+         *     graph-metrics cache source. No connection details are returned.
+         */
+        get: operations["cache_health_api_v1_cache_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cache/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cache Stats
+         * @description Per-worker cache counters: requests, hits, misses, hit ratio, bypasses, errors by
+         *     category (connection, serialization, invalidation, lock), Redis latency, single-flight
+         *     waits and the computation time saved by hits. Counters reset when the worker restarts.
+         */
+        get: operations["cache_stats_api_v1_cache_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1144,6 +1209,54 @@ export interface components {
             client_id?: string | null;
             /** Client Secret */
             client_secret?: string | null;
+        };
+        /** CacheHealthResponse */
+        CacheHealthResponse: {
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "disabled" | "connected" | "unavailable";
+            /** Ping Ms */
+            ping_ms?: number | null;
+            /** Metrics Cache */
+            metrics_cache: Record<string, never>;
+        };
+        /** CacheInvalidateRequest */
+        CacheInvalidateRequest: {
+            /**
+             * Scope
+             * @description optimizer: portfolio/comparison results; spread: Monte Carlo results; all: both
+             * @default all
+             * @enum {string}
+             */
+            scope: "optimizer" | "spread" | "all";
+        };
+        /** CacheInvalidateResponse */
+        CacheInvalidateResponse: {
+            /** Scope */
+            scope: string;
+            /** Deleted */
+            deleted: {
+                [key: string]: number | null;
+            };
+            /**
+             * Redis
+             * @enum {string}
+             */
+            redis: "disabled" | "connected" | "unavailable";
+        };
+        /** CacheStatsResponse */
+        CacheStatsResponse: {
+            health: components["schemas"]["CacheHealthResponse"];
+            /** Optimizer Results */
+            optimizer_results: Record<string, never>;
+            /** Spread Results */
+            spread_results: Record<string, never>;
+            /** Configuration */
+            configuration: Record<string, never>;
         };
         /** CampaignCompareRequest */
         CampaignCompareRequest: {
@@ -1483,6 +1596,12 @@ export interface components {
              * @default true
              */
             active_only: boolean;
+            /**
+             * Use Cache
+             * @description false: skip the cached result and compute afresh (the fresh result replaces the cached one). Results are deterministic for identical inputs, so a cached and a fresh result are equal
+             * @default true
+             */
+            use_cache: boolean;
         };
         /** CampaignRunListResponse */
         CampaignRunListResponse: {
@@ -1782,6 +1901,12 @@ export interface components {
              * @default true
              */
             active_only: boolean;
+            /**
+             * Use Cache
+             * @description false: skip the cached result and compute afresh (the fresh result replaces the cached one). Results are deterministic for identical inputs, so a cached and a fresh result are equal
+             * @default true
+             */
+            use_cache: boolean;
             /**
              * Algorithms
              * @description default: every optimizer
@@ -2272,6 +2397,12 @@ export interface components {
              * @default 2026
              */
             random_seed: number;
+            /**
+             * Use Cache
+             * @description false: skip the cached spread and recompute it. The same random_seed reproduces the same worlds; use a different random_seed for an independent experiment
+             * @default true
+             */
+            use_cache: boolean;
         };
         /** MarginalGainResponse */
         MarginalGainResponse: {
@@ -2307,6 +2438,12 @@ export interface components {
              * @default 2026
              */
             random_seed: number;
+            /**
+             * Use Cache
+             * @description false: skip the cached spread and recompute it. The same random_seed reproduces the same worlds; use a different random_seed for an independent experiment
+             * @default true
+             */
+            use_cache: boolean;
         };
         /** MonteCarloResponse */
         MonteCarloResponse: {
@@ -2583,6 +2720,11 @@ export interface components {
             message?: string | null;
             /** Deprecated Path */
             deprecated_path?: string | null;
+            /**
+             * Cached
+             * @default false
+             */
+            cached: boolean;
         };
         /** OptimizerInfo */
         OptimizerInfo: {
@@ -3756,6 +3898,64 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+            /** @description Graph not loaded or a backing store is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    invalidate_cache_api_admin_cache_invalidate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CacheInvalidateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CacheInvalidateResponse"];
+                };
+            };
+            /** @description Missing, invalid, expired or revoked token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Authenticated but not allowed (disabled account or role) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid input (validation error) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Graph not loaded or a backing store is unavailable */
             503: {
@@ -6406,6 +6606,100 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Graph not loaded or a backing store is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    cache_health_api_v1_cache_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CacheHealthResponse"];
+                };
+            };
+            /** @description Missing, invalid, expired or revoked token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Authenticated but not allowed (disabled account or role) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Graph not loaded or a backing store is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    cache_stats_api_v1_cache_stats_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CacheStatsResponse"];
+                };
+            };
+            /** @description Missing, invalid, expired or revoked token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Authenticated but not allowed (disabled account or role) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
             };
             /** @description Graph not loaded or a backing store is unavailable */
             503: {

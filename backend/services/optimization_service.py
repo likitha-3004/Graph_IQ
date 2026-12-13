@@ -21,6 +21,9 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from typing import Dict, List, Optional
 
+from pathlib import Path
+
+from graphiq_engine import ENGINE_VERSION
 from graphiq_opt import OPTIMIZERS, Filters
 from models.requests import ALGORITHM_KEYS, CampaignRequest, CompareRequest
 from models.responses import (
@@ -39,8 +42,17 @@ from utils.logging import get_logger
 
 from .dataset_service import check_filters
 from .errors import InvalidInput, NotFound, ServiceError, ServiceUnavailable
+from .result_cache import source_hash
 
 log = get_logger("optimization")
+
+_ROOT = Path(__file__).resolve().parent.parent
+# Source files whose logic shapes an OptimizationResponse. Their digest is part of
+# every optimizer cache key, so changing optimizer, engine, analytics or response
+# code can never serve a result computed by the old code.
+CODE_HASH = source_hash(
+    [*sorted((_ROOT / "graphiq_opt").glob("*.py")), *sorted((_ROOT / "graphiq_engine").glob("*.py")),
+     *sorted((_ROOT / "graphiq_analytics").glob("*.py")), Path(__file__), _ROOT / "models" / "responses.py"])
 
 ENDPOINTS = {
     "blii": "/api/v1/optimize",
@@ -125,11 +137,51 @@ def slot(state: AppState):
         sem.release()
 
 
+def cache_key(state: AppState, key: str, req: CampaignRequest) -> str:
+    """Every input that determines the response: the request (minus use_cache),
+    the algorithm, its options, the optimizer and evaluation worlds, and the
+    analytics state (PageRank and influence score appear in each row). The
+    dataset fingerprint, probability-model hash, engine version and code hash
+    form the namespace."""
+    ctx, engine = state.opt, state.engine
+    inputs = {
+        "algorithm": key,
+        "request": req.model_dump(mode="json", exclude={"use_cache", "algorithms"}),
+        "options": _options(key, req),
+        "optimizer_worlds": [ctx.opt_simulations, ctx.opt_seed],
+        "evaluation_worlds": [ctx.eval_simulations, ctx.eval_seed],
+        "analytics_state": state.state_digest,
+        "metrics_key": state.metrics_key,
+    }
+    return state.result_cache.key("optimizer", dataset=engine.dataset_hash, model=engine.model.model_hash,
+                                  engine=ENGINE_VERSION, code=CODE_HASH, label=key, inputs=inputs)
+
+
 def run(state: AppState, key: str, req: CampaignRequest, deprecated_path: Optional[str] = None,
         validate: bool = True) -> OptimizationResponse:
+    """Validate, then return the optimizer result from the cache or compute it.
+    Validation always runs, so invalid requests fail exactly as before."""
     if validate:
         check_filters(state, req.niche_filter, req.industry_filter)
-    ctx, G = request_context(state, req), state.bundle.graph
+    ctx = request_context(state, req)
+    cache = state.result_cache
+    if cache is None:
+        resp = _compute(state, key, req, ctx)
+        resp.deprecated_path = deprecated_path
+        return resp
+    value, meta = cache.get_or_compute(
+        cache_key(state, key, req),
+        lambda: _compute(state, key, req, ctx).model_dump(mode="json", exclude={"deprecated_path", "cached"}),
+        bypass=not req.use_cache)
+    if meta["status"] == "hit":
+        log.info("optimizer cache hit: %s (saved %.0f ms)", key, meta.get("original_compute_ms", 0))
+    else:
+        log.info("optimizer cache %s: %s computed in %.0f ms", meta["status"], key, meta["compute_ms"])
+    return OptimizationResponse(**value, cached=meta["status"] == "hit", deprecated_path=deprecated_path)
+
+
+def _compute(state: AppState, key: str, req: CampaignRequest, ctx) -> OptimizationResponse:
+    G = state.bundle.graph
     locked_ids = set(req.locked_seed_ids)
     an = state.analytics
 
@@ -180,7 +232,6 @@ def run(state: AppState, key: str, req: CampaignRequest, deprecated_path: Option
         seed_followers_total=sum(int(G.nodes[s].get("followers", 0)) for s in res.seeds),
         details={**res.details, "locked_seed_ids": list(req.locked_seed_ids), "active_only": req.active_only},
         message=None if res.seeds else "No eligible creator fits the budget and filters.",
-        deprecated_path=deprecated_path,
     )
 
 

@@ -23,7 +23,7 @@ from fastapi.exceptions import RequestValidationError, ResponseValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import API_VERSION, Settings
-from routes import admin, analytics, auth, campaigns, dashboard, evaluation, graph, nlp, optimizer, system
+from routes import admin, analytics, auth, cache, campaigns, dashboard, evaluation, graph, nlp, optimizer, system
 from services.bootstrap import build_state, shutdown_state
 from services.errors import ServiceError, Unauthorized
 from utils.json_safety import SafeJSONResponse
@@ -104,7 +104,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         return SafeJSONResponse(status_code=500, content={"detail": "Internal error: response failed schema validation."})
 
     for r in (system.router, auth.router, admin.router, campaigns.router, dashboard.router, graph.router, analytics.router, optimizer.router,
-              evaluation.router, nlp.router):
+              evaluation.router, nlp.router, cache.router):
         app.include_router(r)
     return app
 

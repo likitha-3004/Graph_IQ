@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, Path
 
-from models.responses import AdminUserItem, AdminUsersResponse
-from services import auth_service
-from state import AppState, get_state
+from models.requests import CacheInvalidateRequest
+from models.responses import AdminUserItem, AdminUsersResponse, CacheInvalidateResponse
+from services import auth_service, cache_service
+from state import AppState, get_state, graph_state
 
 from .deps import R401, R403, R404, R422, R503, admin_context
 
@@ -26,3 +27,12 @@ def disable_user(username: str = USERNAME, ctx: dict = Depends(admin_context), s
 @router.post("/users/{username}/enable", response_model=AdminUserItem, responses={**ADMIN, **R404})
 def enable_user(username: str = USERNAME, ctx: dict = Depends(admin_context), state: AppState = Depends(get_state)):
     return auth_service.set_disabled(state.users, ctx["user"], username, False)
+
+
+@router.post("/cache/invalidate", response_model=CacheInvalidateResponse, responses={**ADMIN, **R422})
+def invalidate_cache(body: CacheInvalidateRequest = CacheInvalidateRequest(), ctx: dict = Depends(admin_context),
+                     state: AppState = Depends(graph_state)):
+    """Delete cached optimizer and/or Monte Carlo results (SCAN + UNLINK on GraphIQ keys only;
+    the Redis database is never flushed). Not needed after a dataset, probability-model or code
+    change: those select a new key namespace automatically. Admin only."""
+    return cache_service.invalidate(state, body.scope, ctx["user"]["username"])
