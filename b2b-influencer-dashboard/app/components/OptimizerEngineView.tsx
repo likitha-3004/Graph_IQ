@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { BookmarkPlus, Download, Lock, LockOpen, Play, RotateCcw, Sigma, Users, Waypoints, Wallet, X } from 'lucide-react';
 import {
-  ALGORITHMS, LIMITS, toAlgorithmKey, createCampaign, optimize, optimizeCampaign,
+  ALGORITHMS, BACKGROUND_ALGORITHMS, LIMITS, toAlgorithmKey, createCampaign, optimizeCampaign, runOptimizer,
   type AlgorithmKey, type CampaignRequest, type SelectedInfluencer,
 } from '../lib/api';
 import { useAction } from '../lib/useApi';
@@ -17,6 +17,23 @@ import { useToast } from './ui/Toast';
 import { EmptyState, ErrorState, FieldError, LoadingState } from './ui/StatePanel';
 import { Badge, Button, Card, Field, IconButton, Kpi, PageHeader, TIPS, inputCls, numCls, selectCls } from './ui/kit';
 import { BarChartView, CHART_COLORS, DonutView, LineView } from './charts';
+
+/** Seconds since `active` became true (0 while inactive), updated once a second. */
+function useElapsed(active: boolean): number {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const start = Date.now();
+    const t = setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 1000);
+    return () => { clearInterval(t); setElapsed(0); };
+  }, [active]);
+  return active ? elapsed : 0;
+}
+
+function formatElapsed(s: number): string {
+  const m = Math.floor(s / 60);
+  return m ? `${m} min ${String(s % 60).padStart(2, '0')} s` : `${s} s`;
+}
 
 interface OptimizerEngineViewProps {
   onNavigateToCascade?: () => void;
@@ -52,7 +69,9 @@ export function OptimizerEngineView({ onNavigateToCascade, onOpenCampaigns }: Op
   const [locked, setLocked] = useState<string[]>([]);
   const [errors, setErrors] = useState<CampaignErrors & { advanced?: string }>({});
 
-  const action = useAction((signal, key: AlgorithmKey, body: CampaignRequest) => optimize(key, body, { signal }));
+  const action = useAction((signal, key: AlgorithmKey, body: CampaignRequest) => runOptimizer(key, body, { signal }));
+  const [runningAlgo, setRunningAlgo] = useState<AlgorithmKey | null>(null);
+  const elapsed = useElapsed(action.running);
 
   const buildRequest = (): CampaignRequest | null => {
     const e: CampaignErrors & { advanced?: string } = validateCampaign(form, currency, inrPerUsd, taxonomy, locked.length);
@@ -76,6 +95,7 @@ export function OptimizerEngineView({ onNavigateToCascade, onOpenCampaigns }: Op
     if (action.running) return;
     const body = buildRequest();
     if (!body) return;
+    setRunningAlgo(algorithm);
     const res = await action.run(algorithm, body);
     if (res) setLastOptimization({ result: res, request: { ...body, algorithm }, completedAt: Date.now() });
   };
@@ -184,6 +204,11 @@ export function OptimizerEngineView({ onNavigateToCascade, onOpenCampaigns }: Op
         </div>
       </Card>
 
+      {action.running && runningAlgo && BACKGROUND_ALGORITHMS.has(runningAlgo) && (
+        <div data-testid="optimizer-background-note">
+          <LoadingState compact label={`Running in the background (${formatElapsed(elapsed)}). Greedy evaluates every candidate at every step, so a large budget can take several minutes on the hosted server; you can keep this page open or cancel. CELF gives the same guarantee much faster.`} />
+        </div>
+      )}
       {action.running && !result && <LoadingState label="Optimizing on the backend…" />}
       {!result && !action.running && (
         <Card><EmptyState title="No influencers selected yet">Set the budget and filters above, then run the optimization.</EmptyState></Card>

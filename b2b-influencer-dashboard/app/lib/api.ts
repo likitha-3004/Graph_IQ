@@ -7,7 +7,7 @@
  * errors and response validation. No function here ever returns made-up data.
  */
 import type { components } from './api-schema';
-import { LONG_TIMEOUT_MS, request } from './http';
+import { ApiError, LONG_TIMEOUT_MS, request } from './http';
 
 type S = components['schemas'];
 
@@ -130,6 +130,75 @@ export const getJob = (jobId: string, o: Opt = {}) =>
 
 export const cancelJob = (jobId: string) =>
   request<JobStatusResponse>(`/api/v1/jobs/${encodeURIComponent(jobId)}`, { schema: 'JobStatusResponse', method: 'DELETE' });
+
+/**
+ * Optimizers that can outlast one HTTP request on a small server (Greedy at a large
+ * budget runs for minutes on a 0.15-CPU host, past the 120 s client and proxy limits).
+ * The UI runs these as a one-algorithm background job instead of a synchronous call.
+ */
+export const BACKGROUND_ALGORITHMS: ReadonlySet<AlgorithmKey> = new Set<AlgorithmKey>(['greedy']);
+
+export const JOB_POLL_MS = 1500;
+const JOB_MAX_WAIT_MS = 30 * 60_000;
+const JOB_MAX_POLL_FAILURES = 5;
+
+function pause(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new ApiError('aborted', 'Request cancelled.'));
+    const t = setTimeout(() => { signal?.removeEventListener('abort', stop); resolve(); }, ms);
+    const stop = () => { clearTimeout(t); reject(new ApiError('aborted', 'Request cancelled.')); };
+    signal?.addEventListener('abort', stop, { once: true });
+  });
+}
+
+/**
+ * Runs one optimizer as a background job (POST /optimize/compare/jobs with a single
+ * algorithm) and polls GET /jobs/{id} until it finishes. The job runs the same
+ * optimization as the synchronous endpoint and shares its result cache, so the result
+ * is identical; no request is held open, so no request timeout applies. Aborting the
+ * signal cancels the job on the server.
+ */
+export async function optimizeInBackground(
+  algorithm: AlgorithmKey, body: CampaignRequest, o: Opt & { pollMs?: number } = {},
+): Promise<OptimizationResponse> {
+  const job = await startCompareJob({ ...body, algorithms: [algorithm] }, { signal: o.signal });
+  const cancel = () => { void cancelJob(job.job_id).catch(() => undefined); };
+  o.signal?.addEventListener('abort', cancel, { once: true });
+  const started = Date.now();
+  let failures = 0;
+  try {
+    for (;;) {
+      await pause(o.pollMs ?? JOB_POLL_MS, o.signal);
+      let st: JobStatusResponse;
+      try {
+        st = await getJob(job.job_id, { signal: o.signal });
+        failures = 0;
+      } catch (e) {
+        // A dropped poll (network blip, slow proxy) is not a failed job: keep polling a few times.
+        if (e instanceof ApiError && (e.kind === 'network' || e.kind === 'timeout' || e.kind === 'unavailable')
+            && ++failures < JOB_MAX_POLL_FAILURES) continue;
+        throw e;
+      }
+      if (st.status === 'completed') {
+        const res = st.result?.results?.[algorithm];
+        if (!res) throw new ApiError('server', st.result?.failures?.[algorithm] || 'The optimizer finished without a result.');
+        return res;
+      }
+      if (st.status === 'failed') throw new ApiError('server', st.error || 'The optimization failed on the server.');
+      if (st.status === 'cancelled') throw new ApiError('aborted', 'The optimization was cancelled.');
+      if (Date.now() - started > JOB_MAX_WAIT_MS) {
+        cancel();
+        throw new ApiError('timeout', 'The optimization ran for more than 30 minutes and was cancelled. Try a smaller budget or a faster algorithm such as CELF.');
+      }
+    }
+  } finally {
+    o.signal?.removeEventListener('abort', cancel);
+  }
+}
+
+/** Synchronous call for fast optimizers, background job for the slow ones. */
+export const runOptimizer = (algorithm: AlgorithmKey, body: CampaignRequest, o: Opt = {}) =>
+  BACKGROUND_ALGORITHMS.has(algorithm) ? optimizeInBackground(algorithm, body, o) : optimize(algorithm, body, o);
 
 // ── evaluation ────────────────────────────────────────────────────────
 export const runMonteCarlo = (seedIds: string[], numSimulations: number, randomSeed: number, o: Opt = {}) =>

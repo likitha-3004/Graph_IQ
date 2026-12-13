@@ -59,6 +59,29 @@ describe('optimizer', () => {
     expect(api.callsTo('POST', '/api/v1/optimize').length).toBe(0);
   });
 
+  it('runs Greedy as a background job (no request timeout) and renders its result', async () => {
+    const greedy = { ...opt, algorithm: 'greedy', algorithm_name: 'Greedy (budgeted best-of)' };
+    const created = fixture('job_created');
+    const completed = { ...fixture<Record<string, unknown>>('job_completed'),
+      result: { ...fixture<Record<string, unknown>>('compare'), algorithms: ['greedy'], ranking_by_expected_spread: ['greedy'], results: { greedy }, failures: {} } };
+    let polls = 0;
+    const api = mockApi({
+      ...baseRoutes(),
+      'POST /api/v1/optimize/compare/jobs': { status: 202, body: created },
+      'GET /api/v1/jobs/': () => { polls += 1; return { body: polls < 2 ? { ...completed, status: 'running', result: null, finished_at: null } : completed }; },
+    });
+    await renderDashboard();
+    await screen.findByRole('option', { name: 'FinTech' });
+    await userEvent.selectOptions(screen.getByLabelText(/^algorithm/i), 'greedy');
+    await userEvent.click(screen.getByRole('button', { name: /run optimization/i }));
+    expect(await screen.findByTestId('optimizer-background-note')).toBeTruthy();
+    await screen.findByTestId('optimizer-summary', {}, { timeout: 8000 });
+    expect(polls).toBeGreaterThanOrEqual(2);
+    expect(api.callsTo('POST', '/api/v1/optimize/greedy')).toHaveLength(0);
+    expect((api.callsTo('POST', '/api/v1/optimize/compare/jobs')[0].body as { algorithms: string[]; budget: number }))
+      .toMatchObject({ algorithms: ['greedy'], budget: 50000 });
+  });
+
   it('sends the selected algorithm and filters, and renders the backend result fields', async () => {
     const api = mockApi({ ...baseRoutes(), 'POST /api/v1/optimize/celf-plus-plus': { body: { ...opt, algorithm: 'celf_pp', algorithm_name: 'CELF++' } } });
     await renderDashboard();
