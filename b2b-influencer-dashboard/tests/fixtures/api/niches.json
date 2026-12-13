@@ -1,0 +1,74 @@
+{
+ "niches": [
+  "Application Security",
+  "B2B Content Marketing",
+  "Cloud Infrastructure",
+  "Cloud Security",
+  "Data Engineering",
+  "Demand Generation",
+  "DevOps & Platform Engineering",
+  "Digital Lending",
+  "Generative AI",
+  "Identity & Access",
+  "Logistics Automation",
+  "Machine Learning",
+  "Marketing Automation",
+  "Payments",
+  "People Analytics",
+  "SaaS Growth",
+  "Supply Chain Analytics",
+  "Talent Acquisition",
+  "WealthTech"
+ ],
+ "industries": [
+  "Artificial Intelligence & Data",
+  "Cybersecurity",
+  "Digital Marketing & MarTech",
+  "FinTech",
+  "HR Tech & Future of Work",
+  "SaaS & Cloud Computing",
+  "Supply Chain & Logistics Tech"
+ ],
+ "platforms": [
+  "LinkedIn",
+  "Newsletter",
+  "Podcast",
+  "X (Twitter)",
+  "YouTube"
+ ],
+ "industry_niches": {
+  "Artificial Intelligence & Data": [
+   "Machine Learning",
+   "Data Engineering",
+   "Generative AI"
+  ],
+  "Cybersecurity": [
+   "Application Security",
+   "Cloud Security",
+   "Identity & Access"
+  ],
+  "Digital Marketing & MarTech": [
+   "B2B Content Marketing",
+   "Marketing Automation",
+   "Demand Generation"
+  ],
+  "FinTech": [
+   "Payments",
+   "Digital Lending",
+   "WealthTech"
+  ],
+  "HR Tech & Future of Work": [
+   "Talent Acquisition",
+   "People Analytics"
+  ],
+  "SaaS & Cloud Computing": [
+   "SaaS Growth",
+   "Cloud Infrastructure",
+   "DevOps & Platform Engineering"
+  ],
+  "Supply Chain & Logistics Tech": [
+   "Supply Chain Analytics",
+   "Logistics Automation"
+  ]
+ }
+}

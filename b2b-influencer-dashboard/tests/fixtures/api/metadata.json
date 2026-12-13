@@ -1,0 +1,15 @@
+{
+ "schema_version": "2.0.0",
+ "dataset_version": "2.0.0+8695079e134d",
+ "fingerprint": "8695079e134d496a0c71f9c76e4877fa8d0c0bf3d93f9aff0ef359506402e02d",
+ "fingerprint_verified": true,
+ "num_nodes": 4500,
+ "num_edges": 18009,
+ "generation_seed": 42,
+ "generated_at": "2026-12-08T11:11:04+00:00",
+ "validation_status": "passed",
+ "validation_failed": [],
+ "validation_warnings": [],
+ "synthetic": true,
+ "edge_semantics": "source -> target: target follows/engages with source; influence flows source to target"
+}

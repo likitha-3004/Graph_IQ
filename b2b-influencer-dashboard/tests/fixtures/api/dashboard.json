@@ -1,0 +1,632 @@
+{
+ "dataset": {
+  "schema_version": "2.0.0",
+  "dataset_version": "2.0.0+8695079e134d",
+  "fingerprint": "8695079e134d496a0c71f9c76e4877fa8d0c0bf3d93f9aff0ef359506402e02d",
+  "fingerprint_verified": true,
+  "num_nodes": 4500,
+  "num_edges": 18009,
+  "generation_seed": 42,
+  "generated_at": "2026-12-08T11:13:01+00:00",
+  "validation_status": "passed",
+  "validation_failed": [],
+  "validation_warnings": [],
+  "synthetic": true,
+  "edge_semantics": "source -> target: target follows/engages with source; influence flows source to target"
+ },
+ "network": {
+  "num_nodes": 4500,
+  "num_edges": 18009,
+  "active_nodes": 4271,
+  "density": 0.00088953,
+  "reciprocity": 0.261647,
+  "isolated_nodes": 70,
+  "weakly_connected_components": {
+   "count": 71,
+   "largest": 4430,
+   "largest_share": 0.984444
+  },
+  "strongly_connected_components": {
+   "count": 1027,
+   "largest": 3446,
+   "largest_share": 0.765778
+  },
+  "edge_probability": {
+   "mean": 0.05226,
+   "std": 0.01865,
+   "min": 0.015566,
+   "p25": 0.03719,
+   "median": 0.050295,
+   "p75": 0.067419,
+   "max": 0.094995
+  }
+ },
+ "top_influencers": [
+  {
+   "influencer_id": "user_3153",
+   "name": "Synthetic Creator 3153",
+   "industry": "SaaS & Cloud Computing",
+   "niche": "SaaS Growth",
+   "platform": "X (Twitter)",
+   "followers": 241739,
+   "engagement_rate": 0.0108,
+   "cost_quote": 38133.99,
+   "account_active": true,
+   "community_id": 1,
+   "in_degree": 16,
+   "out_degree": 92,
+   "out_strength": 4.64368,
+   "pagerank": 0.00429479,
+   "betweenness": 0.02525128,
+   "degree_centrality": 0.024005,
+   "closeness": 0.26575,
+   "influence_score": 1.0,
+   "expected_spread_singleton": 6.97
+  },
+  {
+   "influencer_id": "user_618",
+   "name": "Synthetic Creator 0618",
+   "industry": "SaaS & Cloud Computing",
+   "niche": "SaaS Growth",
+   "platform": "X (Twitter)",
+   "followers": 213442,
+   "engagement_rate": 0.0075,
+   "cost_quote": 31231.2,
+   "account_active": true,
+   "community_id": 1,
+   "in_degree": 13,
+   "out_degree": 71,
+   "out_strength": 3.774448,
+   "pagerank": 0.00287334,
+   "betweenness": 0.02324327,
+   "degree_centrality": 0.018671,
+   "closeness": 0.256692,
+   "influence_score": 0.763617,
+   "expected_spread_singleton": 5.98
+  },
+  {
+   "influencer_id": "user_4120",
+   "name": "Synthetic Creator 4120",
+   "industry": "Supply Chain & Logistics Tech",
+   "niche": "Logistics Automation",
+   "platform": "LinkedIn",
+   "followers": 208396,
+   "engagement_rate": 0.0193,
+   "cost_quote": 95389.8,
+   "account_active": true,
+   "community_id": 9,
+   "in_degree": 9,
+   "out_degree": 64,
+   "out_strength": 3.090927,
+   "pagerank": 0.00398961,
+   "betweenness": 0.01171448,
+   "degree_centrality": 0.016226,
+   "closeness": 0.253022,
+   "influence_score": 0.742478,
+   "expected_spread_singleton": 5.14
+  },
+  {
+   "influencer_id": "user_120",
+   "name": "Synthetic Creator 0120",
+   "industry": "Cybersecurity",
+   "niche": "Application Security",
+   "platform": "X (Twitter)",
+   "followers": 178658,
+   "engagement_rate": 0.01,
+   "cost_quote": 33746.03,
+   "account_active": true,
+   "community_id": 9,
+   "in_degree": 8,
+   "out_degree": 59,
+   "out_strength": 2.861244,
+   "pagerank": 0.00258536,
+   "betweenness": 0.0113509,
+   "degree_centrality": 0.014892,
+   "closeness": 0.251459,
+   "influence_score": 0.562433,
+   "expected_spread_singleton": 4.75
+  },
+  {
+   "influencer_id": "user_4062",
+   "name": "Synthetic Creator 4062",
+   "industry": "SaaS & Cloud Computing",
+   "niche": "DevOps & Platform Engineering",
+   "platform": "X (Twitter)",
+   "followers": 122665,
+   "engagement_rate": 0.0056,
+   "cost_quote": 17531.31,
+   "account_active": true,
+   "community_id": 5,
+   "in_degree": 11,
+   "out_degree": 47,
+   "out_strength": 2.541009,
+   "pagerank": 0.0022803,
+   "betweenness": 0.01643206,
+   "degree_centrality": 0.012892,
+   "closeness": 0.240391,
+   "influence_score": 0.5609,
+   "expected_spread_singleton": 4.195
+  },
+  {
+   "influencer_id": "user_1139",
+   "name": "Synthetic Creator 1139",
+   "industry": "Digital Marketing & MarTech",
+   "niche": "Marketing Automation",
+   "platform": "LinkedIn",
+   "followers": 115860,
+   "engagement_rate": 0.0125,
+   "cost_quote": 45915.52,
+   "account_active": true,
+   "community_id": 16,
+   "in_degree": 11,
+   "out_degree": 49,
+   "out_strength": 2.382671,
+   "pagerank": 0.0021863,
+   "betweenness": 0.01522126,
+   "degree_centrality": 0.013336,
+   "closeness": 0.239458,
+   "influence_score": 0.539828,
+   "expected_spread_singleton": 4.37
+  },
+  {
+   "influencer_id": "user_2700",
+   "name": "Synthetic Creator 2700",
+   "industry": "Digital Marketing & MarTech",
+   "niche": "Marketing Automation",
+   "platform": "LinkedIn",
+   "followers": 133366,
+   "engagement_rate": 0.0288,
+   "cost_quote": 70665.71,
+   "account_active": true,
+   "community_id": 36,
+   "in_degree": 9,
+   "out_degree": 47,
+   "out_strength": 2.489766,
+   "pagerank": 0.00192611,
+   "betweenness": 0.01317878,
+   "degree_centrality": 0.012447,
+   "closeness": 0.228263,
+   "influence_score": 0.480669,
+   "expected_spread_singleton": 3.97
+  },
+  {
+   "influencer_id": "user_93",
+   "name": "Synthetic Creator 0093",
+   "industry": "Artificial Intelligence & Data",
+   "niche": "Machine Learning",
+   "platform": "LinkedIn",
+   "followers": 96099,
+   "engagement_rate": 0.0228,
+   "cost_quote": 57269.46,
+   "account_active": true,
+   "community_id": 15,
+   "in_degree": 11,
+   "out_degree": 42,
+   "out_strength": 2.167366,
+   "pagerank": 0.00253458,
+   "betweenness": 0.0065577,
+   "degree_centrality": 0.01178,
+   "closeness": 0.239048,
+   "influence_score": 0.462569,
+   "expected_spread_singleton": 4.025
+  }
+ ],
+ "communities": {
+  "count": 108,
+  "modularity": 0.46399,
+  "distribution": {
+   "communities": 108,
+   "largest": 204,
+   "smallest": 1,
+   "sizes_desc": [
+    204,
+    196,
+    178,
+    174,
+    161,
+    159,
+    154,
+    151,
+    147,
+    145,
+    140,
+    139,
+    136,
+    128,
+    122,
+    119,
+    119,
+    118,
+    117,
+    116,
+    113,
+    111,
+    107,
+    106,
+    103,
+    101,
+    96,
+    94,
+    87,
+    85,
+    79,
+    74,
+    68,
+    68,
+    66,
+    64,
+    53,
+    32,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "histogram": {
+    "1": 70,
+    "20-49": 1,
+    "50-99": 11,
+    "100+": 26
+   }
+  }
+ },
+ "top_communities": [
+  {
+   "community_id": 0,
+   "size": 204,
+   "active_members": 194,
+   "internal_edges": 389,
+   "edges_out_of_community": 541,
+   "edges_into_community": 480,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 121,
+     "share": 0.5931
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 23,
+     "share": 0.1127
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 17,
+     "share": 0.0833
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 48,
+     "share": 0.2353
+    },
+    {
+     "value": "Payments",
+     "count": 37,
+     "share": 0.1814
+    },
+    {
+     "value": "WealthTech",
+     "count": 36,
+     "share": 0.1765
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 96,
+     "share": 0.4706
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 38,
+     "share": 0.1863
+    },
+    {
+     "value": "Newsletter",
+     "count": 28,
+     "share": 0.1373
+    }
+   ]
+  },
+  {
+   "community_id": 1,
+   "size": 196,
+   "active_members": 185,
+   "internal_edges": 339,
+   "edges_out_of_community": 503,
+   "edges_into_community": 441,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 125,
+     "share": 0.6378
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 17,
+     "share": 0.0867
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 15,
+     "share": 0.0765
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 51,
+     "share": 0.2602
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 38,
+     "share": 0.1939
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 36,
+     "share": 0.1837
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 88,
+     "share": 0.449
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 51,
+     "share": 0.2602
+    },
+    {
+     "value": "Newsletter",
+     "count": 24,
+     "share": 0.1224
+    }
+   ]
+  },
+  {
+   "community_id": 2,
+   "size": 178,
+   "active_members": 174,
+   "internal_edges": 311,
+   "edges_out_of_community": 446,
+   "edges_into_community": 430,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 86,
+     "share": 0.4831
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 24,
+     "share": 0.1348
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 17,
+     "share": 0.0955
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Infrastructure",
+     "count": 35,
+     "share": 0.1966
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 29,
+     "share": 0.1629
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 22,
+     "share": 0.1236
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 75,
+     "share": 0.4213
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 41,
+     "share": 0.2303
+    },
+    {
+     "value": "YouTube",
+     "count": 23,
+     "share": 0.1292
+    }
+   ]
+  },
+  {
+   "community_id": 3,
+   "size": 174,
+   "active_members": 167,
+   "internal_edges": 304,
+   "edges_out_of_community": 409,
+   "edges_into_community": 464,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 95,
+     "share": 0.546
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 21,
+     "share": 0.1207
+    },
+    {
+     "value": "FinTech",
+     "count": 19,
+     "share": 0.1092
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 37,
+     "share": 0.2126
+    },
+    {
+     "value": "Generative AI",
+     "count": 33,
+     "share": 0.1897
+    },
+    {
+     "value": "Machine Learning",
+     "count": 25,
+     "share": 0.1437
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 94,
+     "share": 0.5402
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 24,
+     "share": 0.1379
+    },
+    {
+     "value": "Newsletter",
+     "count": 24,
+     "share": 0.1379
+    }
+   ]
+  },
+  {
+   "community_id": 4,
+   "size": 161,
+   "active_members": 158,
+   "internal_edges": 285,
+   "edges_out_of_community": 355,
+   "edges_into_community": 400,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 51,
+     "share": 0.3168
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 27,
+     "share": 0.1677
+    },
+    {
+     "value": "FinTech",
+     "count": 23,
+     "share": 0.1429
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 20,
+     "share": 0.1242
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 19,
+     "share": 0.118
+    },
+    {
+     "value": "People Analytics",
+     "count": 15,
+     "share": 0.0932
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 78,
+     "share": 0.4845
+    },
+    {
+     "value": "Newsletter",
+     "count": 24,
+     "share": 0.1491
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 24,
+     "share": 0.1491
+    }
+   ]
+  }
+ ],
+ "optimizers": [
+  {
+   "key": "blii",
+   "name": "BLII",
+   "classification": "heuristic",
+   "endpoint": "/api/v1/optimize"
+  },
+  {
+   "key": "greedy",
+   "name": "Greedy (budgeted best-of)",
+   "classification": "approximation",
+   "endpoint": "/api/v1/optimize/greedy"
+  },
+  {
+   "key": "celf",
+   "name": "CELF",
+   "classification": "approximation",
+   "endpoint": "/api/v1/optimize/celf"
+  },
+  {
+   "key": "celf_pp",
+   "name": "CELF++",
+   "classification": "approximation",
+   "endpoint": "/api/v1/optimize/celf-plus-plus"
+  },
+  {
+   "key": "community",
+   "name": "Community-aware optimizer",
+   "classification": "heuristic",
+   "endpoint": "/api/v1/optimize/community"
+  },
+  {
+   "key": "prefilter_celf",
+   "name": "Heuristic Pre-filter + CELF",
+   "classification": "heuristic",
+   "endpoint": "/api/v1/optimize/prefilter-celf"
+  },
+  {
+   "key": "growth_recency",
+   "name": "Growth and Recency Heuristic",
+   "classification": "heuristic",
+   "endpoint": "/api/v1/optimize/growth-recency"
+  }
+ ],
+ "analytics": {
+  "config_hash": "e28c9193961fce0e",
+  "computed_at": "2026-12-09T18:57:19+00:00",
+  "score_weights": {
+   "pagerank": 0.5,
+   "betweenness": 0.3,
+   "out_degree": 0.2
+  },
+  "influence_score_type": "heuristic centrality score (not propagation spread)"
+ }
+}

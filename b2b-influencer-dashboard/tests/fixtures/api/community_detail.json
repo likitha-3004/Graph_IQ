@@ -1,0 +1,61 @@
+{
+ "community_id": 0,
+ "size": 204,
+ "active_members": 194,
+ "internal_edges": 389,
+ "edges_out_of_community": 541,
+ "edges_into_community": 480,
+ "top_industries": [
+  {
+   "value": "FinTech",
+   "count": 121,
+   "share": 0.5931
+  },
+  {
+   "value": "Cybersecurity",
+   "count": 23,
+   "share": 0.1127
+  },
+  {
+   "value": "SaaS & Cloud Computing",
+   "count": 17,
+   "share": 0.0833
+  }
+ ],
+ "top_niches": [
+  {
+   "value": "Digital Lending",
+   "count": 48,
+   "share": 0.2353
+  },
+  {
+   "value": "Payments",
+   "count": 37,
+   "share": 0.1814
+  },
+  {
+   "value": "WealthTech",
+   "count": 36,
+   "share": 0.1765
+  }
+ ],
+ "top_platforms": [
+  {
+   "value": "LinkedIn",
+   "count": 96,
+   "share": 0.4706
+  },
+  {
+   "value": "X (Twitter)",
+   "count": 38,
+   "share": 0.1863
+  },
+  {
+   "value": "Newsletter",
+   "count": 28,
+   "share": 0.1373
+  }
+ ],
+ "dataset_version": "2.0.0+8695079e134d",
+ "modularity": 0.46399
+}

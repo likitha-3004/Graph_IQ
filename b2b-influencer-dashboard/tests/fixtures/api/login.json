@@ -1,0 +1,6 @@
+{
+ "access_token": "test-token",
+ "token_type": "bearer",
+ "username": "admin",
+ "expires_in_minutes": 60
+}

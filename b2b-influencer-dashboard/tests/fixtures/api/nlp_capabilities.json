@@ -1,0 +1,557 @@
+{
+ "capabilities": {
+  "keyword_relevance": {
+   "available": true,
+   "reason": "Taxonomy matching over each creator's niche and industry labels with a configurable B2B vocabulary."
+  },
+  "semantic_similarity": {
+   "available": false,
+   "reason": "No descriptive creator text (bios, posts or niche descriptions) exists in the dataset, so there is nothing to embed. Relevance uses exact taxonomy and keyword matching only."
+  },
+  "sentiment": {
+   "available": false,
+   "reason": "The dataset contains no posts, messages, comments or reviews. Sentiment cannot be measured from engagement or response-rate numbers, so none is reported."
+  }
+ },
+ "text_inventory": [
+  {
+   "category": "influencer_profiles",
+   "available": false,
+   "source": null,
+   "detail": "no free-text column in nodes (checked: bio, description, profile, profile_text, headline, about, summary)"
+  },
+  {
+   "category": "posts",
+   "available": false,
+   "source": null,
+   "detail": "no free-text column in nodes (checked: post_text, posts, caption, captions, content_text, recent_posts)"
+  },
+  {
+   "category": "interaction_messages",
+   "available": false,
+   "source": null,
+   "detail": "no free-text column in edges (checked: message, messages, message_text, interaction_text, text)"
+  },
+  {
+   "category": "campaign_descriptions",
+   "available": false,
+   "source": null,
+   "detail": "the dataset stores no campaigns; a description supplied in the request is matched against the vocabulary, not stored or embedded"
+  },
+  {
+   "category": "comments",
+   "available": false,
+   "source": null,
+   "detail": "no free-text column in edges (checked: comment, comments, comment_text)"
+  },
+  {
+   "category": "reviews",
+   "available": false,
+   "source": null,
+   "detail": "no free-text column in edges (checked: review, reviews, review_text)"
+  },
+  {
+   "category": "industry_descriptions",
+   "available": false,
+   "source": null,
+   "detail": "industries and niches are bare labels; the dataset holds no descriptions of them"
+  }
+ ],
+ "column_types": {
+  "nodes": {
+   "influencer_id": "identifier",
+   "influencer_name": "placeholder name (synthetic, no content)",
+   "industry": "categorical label (7 distinct values)",
+   "niche": "categorical label (19 distinct values)",
+   "platform": "categorical label (5 distinct values)",
+   "followers": "numeric metric (not text)",
+   "engagement_rate": "numeric metric (not text)",
+   "growth_percentage": "numeric metric (not text)",
+   "activity_reach": "numeric metric (not text)",
+   "post_count": "numeric metric (not text)",
+   "years_active": "numeric metric (not text)",
+   "cost_quote": "numeric metric (not text)",
+   "account_active": "boolean"
+  },
+  "edges": {
+   "source": "short string",
+   "target": "short string",
+   "interaction_frequency": "numeric metric (not text)",
+   "interaction_count": "numeric metric (not text)",
+   "collaboration_count": "numeric metric (not text)",
+   "response_rate": "numeric metric (not text)",
+   "relationship_duration": "numeric metric (not text)",
+   "relationship_type": "categorical label (4 distinct values)",
+   "last_interaction": "numeric metric (not text)",
+   "audience_overlap": "numeric metric (not text)",
+   "influence_probability": "numeric metric (not text)"
+  }
+ },
+ "vocabulary": {
+  "version": "b2b-vocab-1.0",
+  "path": "/mnt/user-data/outputs/final/backend/graphiq_nlp/vocabulary.json",
+  "sha256": "54a5afd45873feae2bc981f641664fa9f9a1c3f37e4e80832e2ea26382e0facf",
+  "industries": 7,
+  "niches": 19,
+  "phrases": 243,
+  "generic_terms": [
+   "ambassador",
+   "audience",
+   "awareness",
+   "b2b",
+   "b2c",
+   "best",
+   "brand",
+   "business",
+   "campaign",
+   "company",
+   "creator",
+   "digital",
+   "engagement",
+   "enterprise",
+   "expert",
+   "general",
+   "growth",
+   "industry",
+   "influencer",
+   "kol",
+   "launch",
+   "leader",
+   "lifestyle",
+   "media",
+   "new",
+   "online",
+   "partner",
+   "partnership",
+   "platform",
+   "post",
+   "product",
+   "professional",
+   "reach",
+   "social",
+   "solution",
+   "sponsor",
+   "sponsored",
+   "sponsorship",
+   "startup",
+   "tech",
+   "technology",
+   "tool",
+   "top",
+   "video",
+   "viral"
+  ],
+  "match_strengths": {
+   "niche_exact": 1.0,
+   "niche_synonym": 0.85,
+   "industry": 0.7,
+   "partial_overlap": 0.4,
+   "sibling_niche": 0.5
+  },
+  "component_weights": {
+   "niche_filter": 0.35,
+   "industry_filter": 0.15,
+   "keywords": 0.35,
+   "campaign_text": 0.15
+  },
+  "final_weights": {
+   "keyword_relevance": 1.0,
+   "semantic_similarity": 0.0,
+   "sentiment": 0.0
+  }
+ },
+ "industries": {
+  "SaaS & Cloud Computing": [
+   "saas and cloud computing",
+   "saas",
+   "cloud computing",
+   "software as a service",
+   "b2b software",
+   "cloud"
+  ],
+  "FinTech": [
+   "fintech",
+   "financial technology",
+   "finance",
+   "banking",
+   "bank",
+   "financial services",
+   "neobank"
+  ],
+  "Artificial Intelligence & Data": [
+   "artificial intelligence and data",
+   "artificial intelligence",
+   "ai",
+   "big data",
+   "data and ai",
+   "ai and data"
+  ],
+  "Cybersecurity": [
+   "cybersecurity",
+   "cyber security",
+   "security",
+   "infosec",
+   "information security",
+   "cyber"
+  ],
+  "Digital Marketing & MarTech": [
+   "digital marketing and martech",
+   "martech",
+   "marketing technology",
+   "digital marketing",
+   "marketing",
+   "b2b marketing",
+   "growth marketing"
+  ],
+  "HR Tech & Future of Work": [
+   "hr tech and future of work",
+   "hr tech",
+   "hrtech",
+   "human resources",
+   "hr",
+   "future of work",
+   "workforce",
+   "people operations"
+  ],
+  "Supply Chain & Logistics Tech": [
+   "supply chain and logistics tech",
+   "supply chain",
+   "supply chain tech",
+   "logistics tech",
+   "logistics"
+  ]
+ },
+ "niches": {
+  "SaaS Growth": {
+   "industry": "SaaS & Cloud Computing",
+   "aliases": [
+    "saas growth"
+   ],
+   "synonyms": [
+    "product led growth",
+    "plg",
+    "subscription growth",
+    "churn",
+    "churn reduction",
+    "arr",
+    "mrr",
+    "saas metrics",
+    "freemium",
+    "customer retention"
+   ]
+  },
+  "Cloud Infrastructure": {
+   "industry": "SaaS & Cloud Computing",
+   "aliases": [
+    "cloud infrastructure"
+   ],
+   "synonyms": [
+    "aws",
+    "azure",
+    "gcp",
+    "google cloud",
+    "iaas",
+    "serverless",
+    "cloud migration",
+    "multi cloud",
+    "hybrid cloud",
+    "cloud native",
+    "data center"
+   ]
+  },
+  "DevOps & Platform Engineering": {
+   "industry": "SaaS & Cloud Computing",
+   "aliases": [
+    "devops and platform engineering",
+    "devops",
+    "platform engineering"
+   ],
+   "synonyms": [
+    "kubernetes",
+    "k8s",
+    "ci cd",
+    "continuous integration",
+    "continuous delivery",
+    "sre",
+    "site reliability",
+    "docker",
+    "terraform",
+    "infrastructure as code",
+    "observability",
+    "gitops"
+   ]
+  },
+  "Payments": {
+   "industry": "FinTech",
+   "aliases": [
+    "payments"
+   ],
+   "synonyms": [
+    "upi",
+    "checkout",
+    "card payments",
+    "digital wallet",
+    "wallet",
+    "payment gateway",
+    "acquiring",
+    "remittance",
+    "cross border payments",
+    "merchant payments",
+    "real time payments"
+   ]
+  },
+  "Digital Lending": {
+   "industry": "FinTech",
+   "aliases": [
+    "digital lending",
+    "lending"
+   ],
+   "synonyms": [
+    "loan",
+    "credit",
+    "bnpl",
+    "buy now pay later",
+    "underwriting",
+    "nbfc",
+    "credit scoring",
+    "microfinance"
+   ]
+  },
+  "WealthTech": {
+   "industry": "FinTech",
+   "aliases": [
+    "wealthtech",
+    "wealth tech",
+    "wealth management"
+   ],
+   "synonyms": [
+    "investing",
+    "investment",
+    "robo advisor",
+    "mutual fund",
+    "portfolio management",
+    "asset management",
+    "stock market",
+    "retirement planning",
+    "personal finance"
+   ]
+  },
+  "Machine Learning": {
+   "industry": "Artificial Intelligence & Data",
+   "aliases": [
+    "machine learning",
+    "ml"
+   ],
+   "synonyms": [
+    "deep learning",
+    "mlops",
+    "data science",
+    "predictive modeling",
+    "neural network",
+    "model training",
+    "computer vision"
+   ]
+  },
+  "Data Engineering": {
+   "industry": "Artificial Intelligence & Data",
+   "aliases": [
+    "data engineering"
+   ],
+   "synonyms": [
+    "etl",
+    "elt",
+    "data pipeline",
+    "data warehouse",
+    "lakehouse",
+    "data lake",
+    "spark",
+    "dbt",
+    "analytics engineering",
+    "snowflake",
+    "databricks",
+    "data infrastructure"
+   ]
+  },
+  "Generative AI": {
+   "industry": "Artificial Intelligence & Data",
+   "aliases": [
+    "generative ai",
+    "genai",
+    "gen ai"
+   ],
+   "synonyms": [
+    "llm",
+    "large language model",
+    "gpt",
+    "prompt engineering",
+    "rag",
+    "retrieval augmented generation",
+    "chatbot",
+    "ai agent",
+    "agentic ai",
+    "foundation model"
+   ]
+  },
+  "Application Security": {
+   "industry": "Cybersecurity",
+   "aliases": [
+    "application security",
+    "appsec"
+   ],
+   "synonyms": [
+    "owasp",
+    "devsecops",
+    "vulnerability management",
+    "penetration testing",
+    "pentest",
+    "pentesting",
+    "secure coding",
+    "sast",
+    "dast",
+    "bug bounty"
+   ]
+  },
+  "Cloud Security": {
+   "industry": "Cybersecurity",
+   "aliases": [
+    "cloud security"
+   ],
+   "synonyms": [
+    "cspm",
+    "cnapp",
+    "zero trust",
+    "cloud posture",
+    "container security",
+    "cwpp"
+   ]
+  },
+  "Identity & Access": {
+   "industry": "Cybersecurity",
+   "aliases": [
+    "identity and access",
+    "identity and access management",
+    "iam"
+   ],
+   "synonyms": [
+    "identity",
+    "sso",
+    "single sign on",
+    "mfa",
+    "multi factor authentication",
+    "authentication",
+    "access management",
+    "privileged access",
+    "passwordless"
+   ]
+  },
+  "B2B Content Marketing": {
+   "industry": "Digital Marketing & MarTech",
+   "aliases": [
+    "b2b content marketing",
+    "content marketing"
+   ],
+   "synonyms": [
+    "thought leadership",
+    "seo",
+    "blogging",
+    "content strategy",
+    "editorial",
+    "whitepaper",
+    "case study"
+   ]
+  },
+  "Marketing Automation": {
+   "industry": "Digital Marketing & MarTech",
+   "aliases": [
+    "marketing automation"
+   ],
+   "synonyms": [
+    "hubspot",
+    "marketo",
+    "email marketing",
+    "email automation",
+    "crm",
+    "lead nurturing",
+    "drip campaign"
+   ]
+  },
+  "Demand Generation": {
+   "industry": "Digital Marketing & MarTech",
+   "aliases": [
+    "demand generation",
+    "demand gen"
+   ],
+   "synonyms": [
+    "abm",
+    "account based marketing",
+    "lead generation",
+    "lead gen",
+    "pipeline generation",
+    "paid acquisition",
+    "inbound marketing"
+   ]
+  },
+  "Talent Acquisition": {
+   "industry": "HR Tech & Future of Work",
+   "aliases": [
+    "talent acquisition"
+   ],
+   "synonyms": [
+    "recruiting",
+    "recruitment",
+    "hiring",
+    "employer branding",
+    "recruiter",
+    "applicant tracking",
+    "campus hiring"
+   ]
+  },
+  "People Analytics": {
+   "industry": "HR Tech & Future of Work",
+   "aliases": [
+    "people analytics",
+    "hr analytics"
+   ],
+   "synonyms": [
+    "workforce analytics",
+    "employee engagement",
+    "employee experience",
+    "employee retention",
+    "attrition",
+    "workforce planning",
+    "performance management"
+   ]
+  },
+  "Supply Chain Analytics": {
+   "industry": "Supply Chain & Logistics Tech",
+   "aliases": [
+    "supply chain analytics"
+   ],
+   "synonyms": [
+    "demand planning",
+    "procurement",
+    "inventory management",
+    "inventory optimization",
+    "demand forecasting",
+    "supplier analytics"
+   ]
+  },
+  "Logistics Automation": {
+   "industry": "Supply Chain & Logistics Tech",
+   "aliases": [
+    "logistics automation"
+   ],
+   "synonyms": [
+    "warehouse automation",
+    "fleet management",
+    "last mile",
+    "last mile delivery",
+    "freight",
+    "shipping",
+    "route optimization",
+    "3pl",
+    "warehouse robotics"
+   ]
+  }
+ }
+}

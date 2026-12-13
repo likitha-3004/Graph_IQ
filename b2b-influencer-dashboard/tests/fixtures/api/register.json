@@ -1,0 +1,7 @@
+{
+ "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJuZXd1c2VyIiwianRpIjoiZmJhZWUwZjIyN2ViNDcwMTkzYzcyOTdjMGQ1ODg3YWQiLCJpYXQiOjE3OTY3NjY4NDAsIm5iZiI6MTc5Njc2Njg0MCwiZXhwIjoxNzk2NzcwNDQwLCJpc3MiOiJncmFwaGlxLWFwaSIsImF1ZCI6ImdyYXBoaXEtZGFzaGJvYXJkIn0.g_RbYF_j_LLUNmpPM-2Lck-epOHDiSmbnpEUWE8id6E",
+ "token_type": "bearer",
+ "username": "newuser",
+ "expires_in_minutes": 60,
+ "message": "User 'newuser' registered successfully."
+}

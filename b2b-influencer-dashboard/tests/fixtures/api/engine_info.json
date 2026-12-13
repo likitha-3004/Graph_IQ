@@ -1,0 +1,34 @@
+{
+ "engine_version": "ic-engine-1.0",
+ "nodes": 4500,
+ "edges": 18009,
+ "eligible_node_count": 4500,
+ "dataset_hash": "8695079e134d496a0c71f9c76e4877fa8d0c0bf3d93f9aff0ef359506402e02d",
+ "probability_model": {
+  "model": "independent_cascade",
+  "engine_version": "ic-engine-1.0",
+  "probability_attr": "influence_probability",
+  "overlap_adjustment": "none",
+  "overlap_attr": "audience_overlap",
+  "overlap_strength": 0.0,
+  "missing_policy": "error",
+  "model_hash": "bb889bf58ca61d08"
+ },
+ "edge_probability_mean": 0.05226,
+ "optimizer_worlds": {
+  "simulation_count": 200,
+  "random_seed": 101
+ },
+ "evaluation_worlds": {
+  "simulation_count": 1000,
+  "random_seed": 2026
+ },
+ "cache": {
+  "enabled": false,
+  "ttl_seconds": 3600,
+  "namespace": "",
+  "hits": 0,
+  "misses": 0,
+  "errors": 0
+ }
+}

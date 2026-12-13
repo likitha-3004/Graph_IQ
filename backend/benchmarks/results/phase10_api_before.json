@@ -1,0 +1,89 @@
+{
+  "base": "http://127.0.0.1:8301",
+  "endpoints": {
+    "GET /health": {
+      "n": 15,
+      "min_ms": 0.6,
+      "p50_ms": 1.0,
+      "p95_ms": 1.4,
+      "mean_ms": 1.0
+    },
+    "GET /ready": {
+      "n": 15,
+      "min_ms": 1.5,
+      "p50_ms": 1.6,
+      "p95_ms": 1.7,
+      "mean_ms": 1.6
+    },
+    "GET /api/v1/graph/stats": {
+      "n": 15,
+      "min_ms": 1.9,
+      "p50_ms": 2.2,
+      "p95_ms": 2.3,
+      "mean_ms": 2.2
+    },
+    "GET /api/v1/analytics/rankings (50)": {
+      "n": 15,
+      "min_ms": 5.3,
+      "p50_ms": 5.8,
+      "p95_ms": 9.7,
+      "mean_ms": 6.4
+    },
+    "GET /api/v1/graph/sample (120)": {
+      "n": 15,
+      "min_ms": 10.5,
+      "p50_ms": 11.1,
+      "p95_ms": 12.1,
+      "mean_ms": 11.2
+    },
+    "POST /api/v1/optimize (BLII, 50k)": {
+      "n": 5,
+      "min_ms": 452.6,
+      "p50_ms": 526.1,
+      "p95_ms": 670.2,
+      "mean_ms": 526.9
+    },
+    "POST /api/v1/optimize/celf (50k)": {
+      "n": 5,
+      "min_ms": 435.0,
+      "p50_ms": 442.1,
+      "p95_ms": 536.7,
+      "mean_ms": 459.9
+    },
+    "POST /api/v1/optimize/celf-plus-plus (50k)": {
+      "n": 5,
+      "min_ms": 2175.1,
+      "p50_ms": 2241.2,
+      "p95_ms": 2242.0,
+      "mean_ms": 2219.8
+    },
+    "POST /api/v1/optimize/community (50k)": {
+      "n": 5,
+      "min_ms": 886.5,
+      "p50_ms": 896.5,
+      "p95_ms": 926.4,
+      "mean_ms": 901.1
+    },
+    "POST /api/v1/evaluate/monte-carlo (91 seeds, 500)": {
+      "n": 15,
+      "min_ms": 76.9,
+      "p50_ms": 87.2,
+      "p95_ms": 116.4,
+      "mean_ms": 90.4
+    },
+    "POST /api/v1/nlp/score-relevance": {
+      "n": 15,
+      "min_ms": 9.1,
+      "p50_ms": 9.3,
+      "p95_ms": 13.7,
+      "mean_ms": 9.9
+    },
+    "POST /api/v1/optimize/compare (all 7, 50k)": {
+      "n": 2,
+      "min_ms": 12182.0,
+      "p50_ms": 12182.0,
+      "p95_ms": 12426.9,
+      "mean_ms": 12304.4
+    }
+  }
+}

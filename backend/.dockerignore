@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Raw dumps, runtime databases and legacy JSON user files never enter the image
+dblp_v14.json
+*.json
+!dataset_metadata.json
+*.db
+*.db-*
+
+# Dataset backups, tests, docs and benchmarks are not needed at runtime
+data/
+tests/
+docs/
+benchmarks/
+
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+.vscode/
+.idea/
+*.swp

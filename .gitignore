@@ -1,0 +1,73 @@
+# Large data dumps & archives
+dblp_v14.json
+b2b.zip
+*.zip
+*.tar.gz
+*.pdf
+*.pptx
+step897.html
+# Local working archives and exports (not part of the project)
+Claude outputs/
+
+# Node & Next.js
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+build/
+dist/
+.turbo/
+*.tsbuildinfo
+**/e2e/out/
+test-results/
+# package-lock.json is committed: Docker builds use `npm ci`
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.log
+venv/
+env/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment files
+.env
+**/.env
+.env.local
+**/.env.local
+.env.*.local
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local safety copies made by `python dataset.py generate` (the legacy dataset is kept in backend/data/legacy)
+backend/data/backups/
+
+# SQLite user/job store (created at runtime)
+backend/data/*.db
+backend/data/*.db-*
+
+# Credentials and legacy user stores must never be committed
+backend/users.json
+users.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env.production
+*.pem
+*.key
+
+# Graph-metrics cache (Phase 10; regenerated automatically per dataset)
+backend/data/cache/

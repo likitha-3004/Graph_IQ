@@ -1,0 +1,108 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# GraphIQ — Docker Compose
+#
+# Services and why each exists:
+#   backend   FastAPI API + in-memory NetworkX graph, optimisation, Monte Carlo.
+#             Owns the SQLite user/job store on the graphiq_data volume.
+#   frontend  Next.js dashboard. The browser talks only to it; it forwards
+#             /api, /health and /ready to the backend over the compose network.
+#   redis     OPTIONAL spread-result cache (profile "cache"). The API runs
+#             without it: nothing waits for Redis, and an unreachable Redis
+#             only costs speed, never correctness.
+#
+# Neo4j was removed in Phase 8: the API never queried it (see
+# backend/docs/DEPLOYMENT.md, "Architecture decision: Neo4j").
+#
+# Secrets: backend/.env (SECRET_KEY, optional ADMIN_*) and ./.env
+# (REDIS_PASSWORD, ports). Both are git-ignored; start from the .env.example
+# files. Nothing secret is written in this file.
+#
+#   docker compose up -d --build                    # backend + frontend
+#   docker compose --profile cache up -d --build    # ... + Redis cache
+#   docker compose ps                               # health of each service
+#   docker compose logs -f backend
+#   docker compose restart backend                  # users survive (volume)
+#   docker compose down                             # keep data volume
+#   docker compose down -v                          # ALSO deletes all users
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: graphiq
+
+services:
+
+  backend:
+    build:
+      context: ./backend
+    image: graphiq-backend:6.2.0
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: true
+    environment:
+      USER_DB_PATH: /app/data/graphiq.db
+      # Worker processes. Each holds its own copy of the graph (~300 MB RSS,
+      # ~10 s to load). Shared state lives in SQLite. See DEPLOYMENT.md.
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      # Redis is reached by service name; if the "cache" profile is not
+      # running, the 1 s connect timeout trips and the API runs uncached.
+      REDIS_ENABLED: ${REDIS_ENABLED:-true}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      # Bound to loopback: the dashboard reaches the API over the compose
+      # network; publish wider only behind a TLS reverse proxy.
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - graphiq_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 20s
+    networks: [graphiq]
+
+  frontend:
+    build:
+      context: ./b2b-influencer-dashboard
+      args:
+        BACKEND_INTERNAL_URL: http://backend:8000
+    image: graphiq-frontend:6.2.0
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [graphiq]
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["cache"]
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    # The password is fed to redis-server on stdin so it never appears in
+    # the process list; startup is refused if it is empty.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        [ -n "$$REDIS_PASSWORD" ] || { echo "REDIS_PASSWORD is not set (see .env.example)" >&2; exit 1; }
+        printf 'requirepass "%s"\n' "$$(printf '%s' "$$REDIS_PASSWORD" | sed 's/[\\"]/\\&/g')" |
+          exec redis-server - --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [graphiq]
+
+volumes:
+  # SQLite users, revoked tokens and jobs. Survives restarts and rebuilds.
+  graphiq_data:
+
+networks:
+  graphiq:

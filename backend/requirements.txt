@@ -1,0 +1,27 @@
+# ── Web framework ──────────────────────────────────────────────────────────
+fastapi==0.115.5
+starlette==0.41.3
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# ── Data / Graph ───────────────────────────────────────────────────────────
+pandas==2.2.3
+networkx==3.4.2
+python-louvain==0.16
+numpy==2.1.3
+scipy==1.14.1         # required by networkx.pagerank (missing before; startup failed without it)
+
+# ── Caching ────────────────────────────────────────────────────────────────
+redis==5.2.0
+
+# ── Auth ───────────────────────────────────────────────────────────────────
+# passlib is NOT used — it's incompatible with bcrypt>=4.x (missing __about__)
+# We call bcrypt directly instead.
+python-jose[cryptography]==3.3.0
+bcrypt==5.0.0
+
+# ── Config ─────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── Pydantic (FastAPI uses v2 by default) ──────────────────────────────────
+pydantic==2.10.1

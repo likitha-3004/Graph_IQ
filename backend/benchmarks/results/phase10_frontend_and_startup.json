@@ -1,0 +1,14 @@
+{
+  "note": "Measured 9 Dec 2026 on a 2-vCPU / 8 GB Linux container, production builds, Google Chrome headless, medians of 7 fresh-context runs. Startup: uvicorn with 2 workers until /ready answered from both, Redis disabled.",
+  "startup_two_workers_s": {
+    "before_cold": [11.33, 12.94, 10.54],
+    "after_cold_empty_metrics_cache": [10.94, 11.36],
+    "after_warm_metrics_cache_present": [2.22, 2.05]
+  },
+  "frontend_landing_ms": {
+    "before": {"ttfb": 6.5, "dom_content_loaded": 270.9, "load": 271.9, "first_contentful_paint": 436, "js_files": 8, "js_bytes": 313336},
+    "after":  {"ttfb": 5.5, "dom_content_loaded": 258.1, "load": 259.1, "first_contentful_paint": 452, "js_files": 8, "js_bytes": 318403}
+  },
+  "frontend_dashboard_ready_ms": {"before": 832, "after": 819},
+  "frontend_static_chunks_bytes": {"before": 1647629, "after": 1674247}
+}

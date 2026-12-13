@@ -1,0 +1,939 @@
+{
+  "dataset_version": "2.0.0+8695079e134d",
+  "fingerprint": "8695079e134d496a0c71f9c76e4877fa8d0c0bf3d93f9aff0ef359506402e02d",
+  "environment": {
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 2,
+    "numpy": "2.5.3",
+    "networkx": "3.4.2"
+  },
+  "configuration": {
+    "eval_simulations": 1000,
+    "eval_seed": 2026,
+    "budgets_inr": [
+      10000,
+      50000,
+      100000
+    ],
+    "mc_replicates": 30,
+    "mc_reference_trials": 100000,
+    "optimizer_reference_trials": 20000
+  },
+  "A_legacy_probability": {
+    "spearman_weight_vs": {
+      "interaction_frequency": 0.0117,
+      "last_interaction": 0.0005,
+      "audience_overlap": 0.002,
+      "sentiment": 0.0032
+    },
+    "edges": 17984,
+    "weight_range": [
+      0.1,
+      0.9
+    ],
+    "share_cost_exactly_5000": 0.8373
+  },
+  "B_monte_carlo": {
+    "celf_portfolio_50k": {
+      "seeds": 91,
+      "reference": 97.2914,
+      "reference_se": 0.0134,
+      "reference_trials": 100000,
+      "by_simulation_count": {
+        "100": {
+          "replicates": 30,
+          "mean_error": 0.0922,
+          "mean_abs_error": 0.3489,
+          "rmse": 0.4218,
+          "relative_rmse_pct": 0.434,
+          "ci95_coverage_of_reference": 1.0,
+          "mean_ci_width": 1.6828,
+          "median_time_s": 0.00864
+        },
+        "200": {
+          "replicates": 30,
+          "mean_error": -0.0083,
+          "mean_abs_error": 0.2824,
+          "rmse": 0.356,
+          "relative_rmse_pct": 0.366,
+          "ci95_coverage_of_reference": 0.933,
+          "mean_ci_width": 1.1786,
+          "median_time_s": 0.01766
+        },
+        "500": {
+          "replicates": 30,
+          "mean_error": 0.0436,
+          "mean_abs_error": 0.15,
+          "rmse": 0.1886,
+          "relative_rmse_pct": 0.194,
+          "ci95_coverage_of_reference": 0.933,
+          "mean_ci_width": 0.7486,
+          "median_time_s": 0.04598
+        },
+        "1000": {
+          "replicates": 30,
+          "mean_error": -0.0245,
+          "mean_abs_error": 0.1159,
+          "rmse": 0.1524,
+          "relative_rmse_pct": 0.157,
+          "ci95_coverage_of_reference": 0.9,
+          "mean_ci_width": 0.5189,
+          "median_time_s": 0.09412
+        },
+        "5000": {
+          "replicates": 30,
+          "mean_error": -0.0205,
+          "mean_abs_error": 0.0351,
+          "rmse": 0.0496,
+          "relative_rmse_pct": 0.051,
+          "ci95_coverage_of_reference": 0.933,
+          "mean_ci_width": 0.233,
+          "median_time_s": 0.55284
+        },
+        "original_endpoint_500": {
+          "replicates": 30,
+          "mean_abs_error": 0.1184,
+          "rmse": 0.1483,
+          "interval_is": "2.5th-97.5th percentile of individual trials (not a CI of the mean)",
+          "interval_coverage_of_reference": 1.0,
+          "mean_interval_width": 16.2,
+          "spread_of_repeated_calls_sd": 0.1472,
+          "note": "the original call used the global unseeded `random`, so repeated identical calls differ"
+        }
+      }
+    },
+    "top10_out_degree": {
+      "seeds": 10,
+      "reference": 47.4131,
+      "reference_se": 0.0254,
+      "reference_trials": 100000,
+      "by_simulation_count": {
+        "100": {
+          "replicates": 30,
+          "mean_error": -0.0611,
+          "mean_abs_error": 0.6989,
+          "rmse": 0.7963,
+          "relative_rmse_pct": 1.68,
+          "ci95_coverage_of_reference": 1.0,
+          "mean_ci_width": 3.0894,
+          "median_time_s": 0.00852
+        },
+        "200": {
+          "replicates": 30,
+          "mean_error": -0.0822,
+          "mean_abs_error": 0.3939,
+          "rmse": 0.476,
+          "relative_rmse_pct": 1.004,
+          "ci95_coverage_of_reference": 1.0,
+          "mean_ci_width": 2.2197,
+          "median_time_s": 0.01661
+        },
+        "500": {
+          "replicates": 30,
+          "mean_error": 0.0513,
+          "mean_abs_error": 0.3581,
+          "rmse": 0.4274,
+          "relative_rmse_pct": 0.901,
+          "ci95_coverage_of_reference": 0.9,
+          "mean_ci_width": 1.4074,
+          "median_time_s": 0.04494
+        },
+        "1000": {
+          "replicates": 30,
+          "mean_error": -0.0347,
+          "mean_abs_error": 0.2608,
+          "rmse": 0.2953,
+          "relative_rmse_pct": 0.623,
+          "ci95_coverage_of_reference": 1.0,
+          "mean_ci_width": 0.9929,
+          "median_time_s": 0.09302
+        },
+        "5000": {
+          "replicates": 30,
+          "mean_error": -0.0576,
+          "mean_abs_error": 0.0902,
+          "rmse": 0.1192,
+          "relative_rmse_pct": 0.251,
+          "ci95_coverage_of_reference": 0.9,
+          "mean_ci_width": 0.4419,
+          "median_time_s": 0.53381
+        },
+        "original_endpoint_500": {
+          "replicates": 30,
+          "mean_abs_error": 0.2613,
+          "rmse": 0.3221,
+          "interval_is": "2.5th-97.5th percentile of individual trials (not a CI of the mean)",
+          "interval_coverage_of_reference": 1.0,
+          "mean_interval_width": 30.9,
+          "spread_of_repeated_calls_sd": 0.2951,
+          "note": "the original call used the global unseeded `random`, so repeated identical calls differ"
+        }
+      }
+    },
+    "top1_out_degree": {
+      "seeds": 1,
+      "reference": 7.0923,
+      "reference_se": 0.0107,
+      "reference_trials": 100000,
+      "by_simulation_count": {
+        "100": {
+          "replicates": 30,
+          "mean_error": -0.0153,
+          "mean_abs_error": 0.246,
+          "rmse": 0.2969,
+          "relative_rmse_pct": 4.186,
+          "ci95_coverage_of_reference": 0.967,
+          "mean_ci_width": 1.2886,
+          "median_time_s": 0.00865
+        },
+        "200": {
+          "replicates": 30,
+          "mean_error": -0.0353,
+          "mean_abs_error": 0.2202,
+          "rmse": 0.2767,
+          "relative_rmse_pct": 3.901,
+          "ci95_coverage_of_reference": 0.8,
+          "mean_ci_width": 0.9269,
+          "median_time_s": 0.01768
+        },
+        "500": {
+          "replicates": 30,
+          "mean_error": 0.0168,
+          "mean_abs_error": 0.1271,
+          "rmse": 0.1734,
+          "relative_rmse_pct": 2.444,
+          "ci95_coverage_of_reference": 0.967,
+          "mean_ci_width": 0.5949,
+          "median_time_s": 0.04626
+        },
+        "1000": {
+          "replicates": 30,
+          "mean_error": -0.0249,
+          "mean_abs_error": 0.097,
+          "rmse": 0.1177,
+          "relative_rmse_pct": 1.66,
+          "ci95_coverage_of_reference": 0.933,
+          "mean_ci_width": 0.418,
+          "median_time_s": 0.09289
+        },
+        "5000": {
+          "replicates": 30,
+          "mean_error": -0.0035,
+          "mean_abs_error": 0.0387,
+          "rmse": 0.0449,
+          "relative_rmse_pct": 0.633,
+          "ci95_coverage_of_reference": 0.967,
+          "mean_ci_width": 0.1868,
+          "median_time_s": 0.54462
+        },
+        "original_endpoint_500": {
+          "replicates": 30,
+          "mean_abs_error": 0.1357,
+          "rmse": 0.1602,
+          "interval_is": "2.5th-97.5th percentile of individual trials (not a CI of the mean)",
+          "interval_coverage_of_reference": 1.0,
+          "mean_interval_width": 13.2667,
+          "spread_of_repeated_calls_sd": 0.159,
+          "note": "the original call used the global unseeded `random`, so repeated identical calls differ"
+        }
+      }
+    },
+    "random50": {
+      "seeds": 50,
+      "reference": 65.0566,
+      "reference_se": 0.0183,
+      "reference_trials": 100000,
+      "by_simulation_count": {
+        "100": {
+          "replicates": 30,
+          "mean_error": -0.009,
+          "mean_abs_error": 0.4899,
+          "rmse": 0.6114,
+          "relative_rmse_pct": 0.94,
+          "ci95_coverage_of_reference": 0.9,
+          "mean_ci_width": 2.2575,
+          "median_time_s": 0.00798
+        },
+        "200": {
+          "replicates": 30,
+          "mean_error": -0.006,
+          "mean_abs_error": 0.3301,
+          "rmse": 0.3947,
+          "relative_rmse_pct": 0.607,
+          "ci95_coverage_of_reference": 0.967,
+          "mean_ci_width": 1.6272,
+          "median_time_s": 0.0159
+        },
+        "500": {
+          "replicates": 30,
+          "mean_error": -0.0277,
+          "mean_abs_error": 0.2552,
+          "rmse": 0.3,
+          "relative_rmse_pct": 0.461,
+          "ci95_coverage_of_reference": 0.933,
+          "mean_ci_width": 1.014,
+          "median_time_s": 0.04333
+        },
+        "1000": {
+          "replicates": 30,
+          "mean_error": -0.0519,
+          "mean_abs_error": 0.1812,
+          "rmse": 0.2154,
+          "relative_rmse_pct": 0.331,
+          "ci95_coverage_of_reference": 0.867,
+          "mean_ci_width": 0.7176,
+          "median_time_s": 0.09287
+        },
+        "5000": {
+          "replicates": 30,
+          "mean_error": -0.0352,
+          "mean_abs_error": 0.0592,
+          "rmse": 0.0781,
+          "relative_rmse_pct": 0.12,
+          "ci95_coverage_of_reference": 0.933,
+          "mean_ci_width": 0.3188,
+          "median_time_s": 0.52897
+        },
+        "original_endpoint_500": {
+          "replicates": 30,
+          "mean_abs_error": 0.1784,
+          "rmse": 0.228,
+          "interval_is": "2.5th-97.5th percentile of individual trials (not a CI of the mean)",
+          "interval_coverage_of_reference": 1.0,
+          "mean_interval_width": 22.6333,
+          "spread_of_repeated_calls_sd": 0.2185,
+          "note": "the original call used the global unseeded `random`, so repeated identical calls differ"
+        }
+      }
+    }
+  },
+  "C_original_vs_final": {
+    "10000": {
+      "blii": {
+        "original": {
+          "label": "BLII",
+          "seeds": 11,
+          "total_cost": 9505.21,
+          "budget_utilisation_pct": 95.05,
+          "reported_metric_follower_sum": 21623,
+          "runtime_s": 0.028,
+          "expected_spread": 14.968,
+          "ci95": [
+            14.7739,
+            15.1621
+          ],
+          "reference": 15.2314,
+          "reference_se": 0.023
+        },
+        "final": {
+          "label": "BLII",
+          "classification": "heuristic",
+          "seeds": 19,
+          "total_cost": 9656.1,
+          "budget_utilisation_pct": 96.56,
+          "runtime_s": 0.296,
+          "expected_spread": 21.827,
+          "ci95": [
+            21.6394,
+            22.0146
+          ],
+          "reference": 21.9385,
+          "reference_se": 0.023
+        },
+        "spread_improvement_pct": 45.82,
+        "runtime_change_pct": 944.2
+      },
+      "celf": {
+        "original": {
+          "label": "CELF (labelled CELF++ in the original)",
+          "seeds": 3,
+          "total_cost": 9859.65,
+          "budget_utilisation_pct": 98.6,
+          "reported_metric_follower_sum": 4477,
+          "runtime_s": 17.734,
+          "expected_spread": 3.046,
+          "ci95": [
+            3.0276,
+            3.0644
+          ],
+          "reference": 3.0627,
+          "reference_se": 0.003
+        },
+        "final": {
+          "label": "CELF",
+          "classification": "approximation",
+          "seeds": 19,
+          "total_cost": 9656.1,
+          "budget_utilisation_pct": 96.56,
+          "runtime_s": 0.183,
+          "expected_spread": 21.827,
+          "ci95": [
+            21.6394,
+            22.0146
+          ],
+          "reference": 21.9385,
+          "reference_se": 0.023
+        },
+        "spread_improvement_pct": 616.58,
+        "runtime_change_pct": -98.97
+      },
+      "prefilter_celf": {
+        "original": {
+          "label": "GraphSAGE + CELF++ (heuristic score, no model)",
+          "seeds": 3,
+          "total_cost": 9841.45,
+          "budget_utilisation_pct": 98.41,
+          "reported_metric_follower_sum": 2520,
+          "runtime_s": 5.608,
+          "expected_spread": 3.085,
+          "ci95": [
+            3.061,
+            3.109
+          ],
+          "reference": 3.068,
+          "reference_se": 0.0025
+        },
+        "final": {
+          "label": "Heuristic Pre-filter + CELF",
+          "classification": "heuristic",
+          "seeds": 10,
+          "total_cost": 9618.71,
+          "budget_utilisation_pct": 96.19,
+          "runtime_s": 0.134,
+          "expected_spread": 13.886,
+          "ci95": [
+            13.6931,
+            14.0789
+          ],
+          "reference": 14.0722,
+          "reference_se": 0.0224
+        },
+        "spread_improvement_pct": 350.11,
+        "runtime_change_pct": -97.62
+      },
+      "community": {
+        "original": {
+          "label": "Community Partitioning",
+          "seeds": 19,
+          "total_cost": 9930.27,
+          "budget_utilisation_pct": 99.3,
+          "reported_metric_follower_sum": 13814,
+          "runtime_s": 0.008,
+          "expected_spread": 20.171,
+          "ci95": [
+            20.0487,
+            20.2933
+          ],
+          "reference": 20.259,
+          "reference_se": 0.0153
+        },
+        "final": {
+          "label": "Community-aware optimizer",
+          "classification": "heuristic",
+          "seeds": 19,
+          "total_cost": 9656.1,
+          "budget_utilisation_pct": 96.56,
+          "runtime_s": 0.625,
+          "expected_spread": 21.827,
+          "ci95": [
+            21.6394,
+            22.0146
+          ],
+          "reference": 21.9385,
+          "reference_se": 0.023
+        },
+        "spread_improvement_pct": 8.21,
+        "runtime_change_pct": 7981.73
+      },
+      "growth_recency": {
+        "original": {
+          "label": "Temporal GNN-LSTM (heuristic score, no model)",
+          "seeds": 2,
+          "total_cost": 9899.24,
+          "budget_utilisation_pct": 98.99,
+          "reported_metric_follower_sum": 17946,
+          "runtime_s": 0.018,
+          "expected_spread": 2.962,
+          "ci95": [
+            2.8801,
+            3.0439
+          ],
+          "reference": 2.928,
+          "reference_se": 0.009
+        },
+        "final": {
+          "label": "Growth and Recency Heuristic",
+          "classification": "heuristic",
+          "seeds": 19,
+          "total_cost": 9878.09,
+          "budget_utilisation_pct": 98.78,
+          "runtime_s": 0.008,
+          "expected_spread": 21.316,
+          "ci95": [
+            21.1632,
+            21.4688
+          ],
+          "reference": 21.3244,
+          "reference_se": 0.0179
+        },
+        "spread_improvement_pct": 619.65,
+        "runtime_change_pct": -55.17
+      }
+    },
+    "50000": {
+      "blii": {
+        "original": {
+          "label": "BLII",
+          "seeds": 40,
+          "total_cost": 49808.97,
+          "budget_utilisation_pct": 99.62,
+          "reported_metric_follower_sum": 112180,
+          "runtime_s": 0.124,
+          "expected_spread": 54.305,
+          "ci95": [
+            53.9608,
+            54.6492
+          ],
+          "reference": 54.4445,
+          "reference_se": 0.0391
+        },
+        "final": {
+          "label": "BLII",
+          "classification": "heuristic",
+          "seeds": 91,
+          "total_cost": 49712.11,
+          "budget_utilisation_pct": 99.42,
+          "runtime_s": 0.419,
+          "expected_spread": 97.142,
+          "ci95": [
+            96.8895,
+            97.3945
+          ],
+          "reference": 97.3152,
+          "reference_se": 0.0296
+        },
+        "spread_improvement_pct": 78.88,
+        "runtime_change_pct": 237.96
+      },
+      "celf": {
+        "original": {
+          "label": "CELF (labelled CELF++ in the original)",
+          "seeds": 12,
+          "total_cost": 49958.02,
+          "budget_utilisation_pct": 99.92,
+          "reported_metric_follower_sum": 33681,
+          "runtime_s": 24.596,
+          "expected_spread": 13.104,
+          "ci95": [
+            13.0168,
+            13.1912
+          ],
+          "reference": 13.0836,
+          "reference_se": 0.0096
+        },
+        "final": {
+          "label": "CELF",
+          "classification": "approximation",
+          "seeds": 91,
+          "total_cost": 49712.11,
+          "budget_utilisation_pct": 99.42,
+          "runtime_s": 0.414,
+          "expected_spread": 97.142,
+          "ci95": [
+            96.8895,
+            97.3945
+          ],
+          "reference": 97.3152,
+          "reference_se": 0.0296
+        },
+        "spread_improvement_pct": 641.32,
+        "runtime_change_pct": -98.32
+      },
+      "prefilter_celf": {
+        "original": {
+          "label": "GraphSAGE + CELF++ (heuristic score, no model)",
+          "seeds": 3,
+          "total_cost": 49941.37,
+          "budget_utilisation_pct": 99.88,
+          "reported_metric_follower_sum": 14773,
+          "runtime_s": 7.213,
+          "expected_spread": 3.7,
+          "ci95": [
+            3.6244,
+            3.7756
+          ],
+          "reference": 3.6501,
+          "reference_se": 0.0078
+        },
+        "final": {
+          "label": "Heuristic Pre-filter + CELF",
+          "classification": "heuristic",
+          "seeds": 20,
+          "total_cost": 48650.76,
+          "budget_utilisation_pct": 97.3,
+          "runtime_s": 0.228,
+          "expected_spread": 30.58,
+          "ci95": [
+            30.2675,
+            30.8925
+          ],
+          "reference": 30.4154,
+          "reference_se": 0.0362
+        },
+        "spread_improvement_pct": 726.49,
+        "runtime_change_pct": -96.84
+      },
+      "community": {
+        "original": {
+          "label": "Community Partitioning",
+          "seeds": 46,
+          "total_cost": 49681.93,
+          "budget_utilisation_pct": 99.36,
+          "reported_metric_follower_sum": 95982,
+          "runtime_s": 0.007,
+          "expected_spread": 49.808,
+          "ci95": [
+            49.6375,
+            49.9785
+          ],
+          "reference": 49.9508,
+          "reference_se": 0.0201
+        },
+        "final": {
+          "label": "Community-aware optimizer",
+          "classification": "heuristic",
+          "seeds": 90,
+          "total_cost": 49773.03,
+          "budget_utilisation_pct": 99.55,
+          "runtime_s": 0.814,
+          "expected_spread": 95.907,
+          "ci95": [
+            95.6609,
+            96.1531
+          ],
+          "reference": 96.0646,
+          "reference_se": 0.0296
+        },
+        "spread_improvement_pct": 92.55,
+        "runtime_change_pct": 10793.44
+      },
+      "growth_recency": {
+        "original": {
+          "label": "Temporal GNN-LSTM (heuristic score, no model)",
+          "seeds": 6,
+          "total_cost": 49972.07,
+          "budget_utilisation_pct": 99.94,
+          "reported_metric_follower_sum": 100575,
+          "runtime_s": 0.024,
+          "expected_spread": 9.558,
+          "ci95": [
+            9.3983,
+            9.7177
+          ],
+          "reference": 9.5604,
+          "reference_se": 0.0192
+        },
+        "final": {
+          "label": "Growth and Recency Heuristic",
+          "classification": "heuristic",
+          "seeds": 76,
+          "total_cost": 49997.46,
+          "budget_utilisation_pct": 99.99,
+          "runtime_s": 0.014,
+          "expected_spread": 85.373,
+          "ci95": [
+            85.0663,
+            85.6797
+          ],
+          "reference": 85.5786,
+          "reference_se": 0.0354
+        },
+        "spread_improvement_pct": 793.21,
+        "runtime_change_pct": -42.41
+      }
+    },
+    "100000": {
+      "blii": {
+        "original": {
+          "label": "BLII",
+          "seeds": 58,
+          "total_cost": 99637.4,
+          "budget_utilisation_pct": 99.64,
+          "reported_metric_follower_sum": 374802,
+          "runtime_s": 0.192,
+          "expected_spread": 83.249,
+          "ci95": [
+            82.803,
+            83.695
+          ],
+          "reference": 83.3582,
+          "reference_se": 0.0508
+        },
+        "final": {
+          "label": "BLII",
+          "classification": "heuristic",
+          "seeds": 154,
+          "total_cost": 99216.78,
+          "budget_utilisation_pct": 99.22,
+          "runtime_s": 0.682,
+          "expected_spread": 166.61,
+          "ci95": [
+            166.2608,
+            166.9592
+          ],
+          "reference": 166.8656,
+          "reference_se": 0.0408
+        },
+        "spread_improvement_pct": 100.13,
+        "runtime_change_pct": 254.98
+      },
+      "celf": {
+        "original": {
+          "label": "CELF (labelled CELF++ in the original)",
+          "seeds": 22,
+          "total_cost": 99843.39,
+          "budget_utilisation_pct": 99.84,
+          "reported_metric_follower_sum": 79264,
+          "runtime_s": 25.104,
+          "expected_spread": 23.938,
+          "ci95": [
+            23.8276,
+            24.0484
+          ],
+          "reference": 24.0133,
+          "reference_se": 0.0134
+        },
+        "final": {
+          "label": "CELF",
+          "classification": "approximation",
+          "seeds": 154,
+          "total_cost": 99216.78,
+          "budget_utilisation_pct": 99.22,
+          "runtime_s": 0.389,
+          "expected_spread": 166.61,
+          "ci95": [
+            166.2608,
+            166.9592
+          ],
+          "reference": 166.8656,
+          "reference_se": 0.0408
+        },
+        "spread_improvement_pct": 596.01,
+        "runtime_change_pct": -98.45
+      },
+      "prefilter_celf": {
+        "original": {
+          "label": "GraphSAGE + CELF++ (heuristic score, no model)",
+          "seeds": 4,
+          "total_cost": 99927.63,
+          "budget_utilisation_pct": 99.93,
+          "reported_metric_follower_sum": 56253,
+          "runtime_s": 7.458,
+          "expected_spread": 4.881,
+          "ci95": [
+            4.8054,
+            4.9566
+          ],
+          "reference": 4.8783,
+          "reference_se": 0.0079
+        },
+        "final": {
+          "label": "Heuristic Pre-filter + CELF",
+          "classification": "heuristic",
+          "seeds": 32,
+          "total_cost": 98996.26,
+          "budget_utilisation_pct": 99.0,
+          "runtime_s": 0.253,
+          "expected_spread": 51.051,
+          "ci95": [
+            50.6245,
+            51.4775
+          ],
+          "reference": 50.8595,
+          "reference_se": 0.0472
+        },
+        "spread_improvement_pct": 945.91,
+        "runtime_change_pct": -96.61
+      },
+      "community": {
+        "original": {
+          "label": "Community Partitioning",
+          "seeds": 60,
+          "total_cost": 99961.68,
+          "budget_utilisation_pct": 99.96,
+          "reported_metric_follower_sum": 265822,
+          "runtime_s": 0.007,
+          "expected_spread": 69.574,
+          "ci95": [
+            69.2925,
+            69.8555
+          ],
+          "reference": 69.6403,
+          "reference_se": 0.0322
+        },
+        "final": {
+          "label": "Community-aware optimizer",
+          "classification": "heuristic",
+          "seeds": 153,
+          "total_cost": 99636.19,
+          "budget_utilisation_pct": 99.64,
+          "runtime_s": 0.971,
+          "expected_spread": 164.604,
+          "ci95": [
+            164.2637,
+            164.9443
+          ],
+          "reference": 164.902,
+          "reference_se": 0.0401
+        },
+        "spread_improvement_pct": 136.59,
+        "runtime_change_pct": 13526.32
+      },
+      "growth_recency": {
+        "original": {
+          "label": "Temporal GNN-LSTM (heuristic score, no model)",
+          "seeds": 11,
+          "total_cost": 99812.05,
+          "budget_utilisation_pct": 99.81,
+          "reported_metric_follower_sum": 175499,
+          "runtime_s": 0.024,
+          "expected_spread": 18.114,
+          "ci95": [
+            17.8779,
+            18.3501
+          ],
+          "reference": 18.1155,
+          "reference_se": 0.0272
+        },
+        "final": {
+          "label": "Growth and Recency Heuristic",
+          "classification": "heuristic",
+          "seeds": 129,
+          "total_cost": 99885.93,
+          "budget_utilisation_pct": 99.89,
+          "runtime_s": 0.018,
+          "expected_spread": 144.874,
+          "ci95": [
+            144.4755,
+            145.2725
+          ],
+          "reference": 145.0405,
+          "reference_se": 0.045
+        },
+        "spread_improvement_pct": 699.79,
+        "runtime_change_pct": -25.83
+      }
+    }
+  },
+  "D_baselines": {
+    "10000": {
+      "top_followers": {
+        "seeds": 2,
+        "total_cost": 9698.9,
+        "follower_sum": 70862,
+        "expected_spread": 3.747
+      },
+      "followers_per_rupee": {
+        "seeds": 3,
+        "total_cost": 9558.19,
+        "follower_sum": 71049,
+        "expected_spread": 5.392
+      },
+      "random_feasible": {
+        "replicates": 30,
+        "mean_expected_spread": 4.3024,
+        "sd": 1.4834,
+        "max": 7.84
+      },
+      "celf_final": {
+        "seeds": 19,
+        "total_cost": 9656.1,
+        "follower_sum": 10392,
+        "expected_spread": 21.827
+      }
+    },
+    "50000": {
+      "top_followers": {
+        "seeds": 2,
+        "total_cost": 49572.51,
+        "follower_sum": 339443,
+        "expected_spread": 10.797
+      },
+      "followers_per_rupee": {
+        "seeds": 9,
+        "total_cost": 49893.46,
+        "follower_sum": 355017,
+        "expected_spread": 19.259
+      },
+      "random_feasible": {
+        "replicates": 30,
+        "mean_expected_spread": 10.5393,
+        "sd": 3.1926,
+        "max": 16.923
+      },
+      "celf_final": {
+        "seeds": 91,
+        "total_cost": 49712.11,
+        "follower_sum": 56991,
+        "expected_spread": 97.142
+      }
+    },
+    "100000": {
+      "top_followers": {
+        "seeds": 5,
+        "total_cost": 99821.96,
+        "follower_sum": 624311,
+        "expected_spread": 19.828
+      },
+      "followers_per_rupee": {
+        "seeds": 11,
+        "total_cost": 99988.66,
+        "follower_sum": 689191,
+        "expected_spread": 28.471
+      },
+      "random_feasible": {
+        "replicates": 30,
+        "mean_expected_spread": 18.1783,
+        "sd": 3.7655,
+        "max": 25.548
+      },
+      "celf_final": {
+        "seeds": 154,
+        "total_cost": 99216.78,
+        "follower_sum": 109570,
+        "expected_spread": 166.61
+      }
+    }
+  },
+  "E_metric_agreement": {
+    "reference": "sigma({v}) on 1000 worlds, seed 2026 (model-based, not ground truth)",
+    "metrics": {
+      "followers": {
+        "spearman_with_sigma_singleton": 0.7024,
+        "overlap_top50_with_sigma_top50": 0.7
+      },
+      "engagement_rate": {
+        "spearman_with_sigma_singleton": -0.2703,
+        "overlap_top50_with_sigma_top50": 0.0
+      },
+      "followers_x_engagement": {
+        "spearman_with_sigma_singleton": 0.6194,
+        "overlap_top50_with_sigma_top50": 0.36
+      },
+      "out_degree": {
+        "spearman_with_sigma_singleton": 0.9579,
+        "overlap_top50_with_sigma_top50": 0.88
+      },
+      "pagerank_stored_direction (original)": {
+        "spearman_with_sigma_singleton": 0.3841,
+        "overlap_top50_with_sigma_top50": 0.14
+      },
+      "pagerank_reversed (final)": {
+        "spearman_with_sigma_singleton": 0.9547,
+        "overlap_top50_with_sigma_top50": 0.8
+      }
+    }
+  },
+  "total_runtime_s": 253.8
+}

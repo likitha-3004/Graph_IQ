@@ -1,0 +1,22 @@
+{
+ "ready": true,
+ "graph_loaded": true,
+ "graph_error": null,
+ "dataset_version": "2.0.0+8695079e134d",
+ "data_validation_status": "passed",
+ "user_store": true,
+ "redis": "disabled",
+ "spread_engine": "ic-engine-1.0",
+ "optimizers": [
+  "blii",
+  "greedy",
+  "celf",
+  "celf_pp",
+  "community",
+  "prefilter_celf",
+  "growth_recency"
+ ],
+ "user_store_schema": 2,
+ "state_digest": "612046039d18f919",
+ "worker_pid": 568
+}

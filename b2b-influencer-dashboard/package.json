@@ -1,0 +1,48 @@
+{
+  "name": "b2b-influencer-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/build-css.js && next dev",
+    "build": "node scripts/build-css.js && next build",
+    "build:css": "node scripts/build-css.js",
+    "watch:css": "node scripts/build-css.js --watch",
+    "start": "next start",
+    "lint": "eslint",
+    "sync:api": "node scripts/sync-api.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node e2e/journey.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "lucide-react": "^1.70.0",
+    "next": "16.4.5",
+    "postcss": "^8.5.33",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-force-graph-2d": "^1.29.2",
+    "recharts": "^3.10.1",
+    "three": "^0.128.0",
+    "three128": "npm:three@^0.128.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.128.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "jsdom": "^25.0.1",
+    "openapi-typescript": "^7.13.0",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  }
+}

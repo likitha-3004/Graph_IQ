@@ -1,0 +1,81 @@
+{
+ "dataset_version": "2.0.0+8695079e134d",
+ "config_hash": "e28c9193961fce0e",
+ "influencer_id": "user_3153",
+ "name": "Synthetic Creator 3153",
+ "industry": "SaaS & Cloud Computing",
+ "niche": "SaaS Growth",
+ "platform": "X (Twitter)",
+ "followers": 241739,
+ "engagement_rate": 0.0108,
+ "cost_quote": 38133.99,
+ "account_active": true,
+ "community_id": 1,
+ "degree_metrics": {
+  "in_degree": 16.0,
+  "out_degree": 92.0,
+  "total_degree": 108.0,
+  "degree_centrality": 0.02400533451878195
+ },
+ "weighted_strength": {
+  "in_strength": 0.930951,
+  "out_strength": 4.64368,
+  "total_strength": 5.574631
+ },
+ "pagerank": 0.004294789716626812,
+ "betweenness": 0.025251276134580964,
+ "betweenness_unweighted": 0.025214799156794414,
+ "closeness": 0.2657504958228695,
+ "closeness_weighted": 0.09114943427834993,
+ "influence_score": {
+  "score": 1.0,
+  "weights": {
+   "pagerank": 0.5,
+   "betweenness": 0.3,
+   "out_degree": 0.2
+  },
+  "contributions": {
+   "pagerank": 0.5,
+   "betweenness": 0.3,
+   "out_degree": 0.2
+  },
+  "normalized_inputs": {
+   "pagerank": 1.0,
+   "betweenness": 1.0,
+   "out_degree": 1.0
+  },
+  "raw_inputs": {
+   "pagerank": 0.004294789716626812,
+   "betweenness": 0.025251276134580964,
+   "out_degree": 92.0
+  },
+  "type": "heuristic centrality score (not propagation spread)"
+ },
+ "expected_spread_singleton": {
+  "value": 6.97,
+  "simulation_count": 200,
+  "random_seed": 101,
+  "type": "sigma({v}) from the unified IC engine"
+ },
+ "rank": {
+  "influence_score": 1,
+  "expected_spread": 1,
+  "pagerank": 1,
+  "betweenness": 1,
+  "closeness": 1,
+  "out_degree": 1,
+  "out_strength": 1
+ },
+ "normalized": {
+  "pagerank": 1.0,
+  "betweenness": 1.0,
+  "betweenness_unweighted": 1.0,
+  "closeness": 1.0,
+  "closeness_weighted": 1.0,
+  "out_degree": 1.0,
+  "in_degree": 1.0,
+  "total_degree": 1.0,
+  "out_strength": 1.0,
+  "in_strength": 1.0
+ }
+}

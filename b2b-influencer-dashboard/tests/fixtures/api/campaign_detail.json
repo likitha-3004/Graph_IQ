@@ -1,0 +1,432 @@
+{
+ "campaign_id": "e1f278403e21448caa99625c63acc9b4",
+ "owner": "admin",
+ "name": "UPI checkout launch",
+ "description": "Payments creators",
+ "budget": 30000.0,
+ "config": {
+  "niche_filter": null,
+  "industry_filter": "FinTech",
+  "max_seeds": null,
+  "active_only": true,
+  "locked_seed_ids": [],
+  "keywords": [
+   "payments",
+   "upi"
+  ],
+  "algorithm": "celf"
+ },
+ "portfolio": [
+  {
+   "influencer_id": "user_3552",
+   "name": "Synthetic Creator 3552",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 500.0
+  },
+  {
+   "influencer_id": "user_3983",
+   "name": "Synthetic Creator 3983",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 500.0
+  },
+  {
+   "influencer_id": "user_1093",
+   "name": "Synthetic Creator 1093",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 500.0
+  },
+  {
+   "influencer_id": "user_2294",
+   "name": "Synthetic Creator 2294",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 616.01
+  },
+  {
+   "influencer_id": "user_795",
+   "name": "Synthetic Creator 0795",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 504.55
+  },
+  {
+   "influencer_id": "user_487",
+   "name": "Synthetic Creator 0487",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 500.0
+  },
+  {
+   "influencer_id": "user_1850",
+   "name": "Synthetic Creator 1850",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 513.72
+  },
+  {
+   "influencer_id": "user_102",
+   "name": "Synthetic Creator 0102",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 647.16
+  },
+  {
+   "influencer_id": "user_4494",
+   "name": "Synthetic Creator 4494",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 578.3
+  },
+  {
+   "influencer_id": "user_3855",
+   "name": "Synthetic Creator 3855",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 681.21
+  },
+  {
+   "influencer_id": "user_2293",
+   "name": "Synthetic Creator 2293",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 954.98
+  },
+  {
+   "influencer_id": "user_3433",
+   "name": "Synthetic Creator 3433",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 707.28
+  },
+  {
+   "influencer_id": "user_1714",
+   "name": "Synthetic Creator 1714",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 785.1
+  },
+  {
+   "influencer_id": "user_315",
+   "name": "Synthetic Creator 0315",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 885.75
+  },
+  {
+   "influencer_id": "user_3648",
+   "name": "Synthetic Creator 3648",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 761.8
+  },
+  {
+   "influencer_id": "user_1456",
+   "name": "Synthetic Creator 1456",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 891.57
+  },
+  {
+   "influencer_id": "user_4462",
+   "name": "Synthetic Creator 4462",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 940.1
+  },
+  {
+   "influencer_id": "user_189",
+   "name": "Synthetic Creator 0189",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 1194.41
+  },
+  {
+   "influencer_id": "user_220",
+   "name": "Synthetic Creator 0220",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 923.77
+  },
+  {
+   "influencer_id": "user_1581",
+   "name": "Synthetic Creator 1581",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 1036.25
+  },
+  {
+   "influencer_id": "user_1754",
+   "name": "Synthetic Creator 1754",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 1082.62
+  },
+  {
+   "influencer_id": "user_2481",
+   "name": "Synthetic Creator 2481",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 960.95
+  },
+  {
+   "influencer_id": "user_2627",
+   "name": "Synthetic Creator 2627",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 1022.11
+  },
+  {
+   "influencer_id": "user_2408",
+   "name": "Synthetic Creator 2408",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 1048.14
+  },
+  {
+   "influencer_id": "user_3331",
+   "name": "Synthetic Creator 3331",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 1224.72
+  },
+  {
+   "influencer_id": "user_1760",
+   "name": "Synthetic Creator 1760",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 1067.83
+  },
+  {
+   "influencer_id": "user_4161",
+   "name": "Synthetic Creator 4161",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 1102.59
+  },
+  {
+   "influencer_id": "user_1262",
+   "name": "Synthetic Creator 1262",
+   "industry": "FinTech",
+   "niche": "WealthTech",
+   "cost": 1108.53
+  },
+  {
+   "influencer_id": "user_4110",
+   "name": "Synthetic Creator 4110",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 1049.04
+  },
+  {
+   "influencer_id": "user_2108",
+   "name": "Synthetic Creator 2108",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 1181.76
+  },
+  {
+   "influencer_id": "user_2806",
+   "name": "Synthetic Creator 2806",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 1214.86
+  },
+  {
+   "influencer_id": "user_3018",
+   "name": "Synthetic Creator 3018",
+   "industry": "FinTech",
+   "niche": "Digital Lending",
+   "cost": 1300.88
+  },
+  {
+   "influencer_id": "user_2178",
+   "name": "Synthetic Creator 2178",
+   "industry": "FinTech",
+   "niche": "Payments",
+   "cost": 1387.79
+  }
+ ],
+ "portfolio_total_cost": 29373.78,
+ "portfolio_run_id": "1246c0c0362942888dd340e218a27dbb",
+ "created_at": "2026-12-08T23:42:49+00:00",
+ "updated_at": "2026-12-08T23:42:49+00:00",
+ "recent_runs": [
+  {
+   "run_id": "a8a72e109e054113b19ba19af08c87e2",
+   "kind": "simulation",
+   "algorithm": null,
+   "status": "completed",
+   "job_id": null,
+   "created_at": "2026-12-08T23:42:49+00:00",
+   "finished_at": "2026-12-08T23:42:49+00:00",
+   "error": null,
+   "budget": 30000.0,
+   "seed_ids": [
+    "user_3552",
+    "user_3983",
+    "user_1093",
+    "user_2294",
+    "user_795",
+    "user_487",
+    "user_1850",
+    "user_102",
+    "user_4494",
+    "user_3855",
+    "user_2293",
+    "user_3433",
+    "user_1714",
+    "user_315",
+    "user_3648",
+    "user_1456",
+    "user_4462",
+    "user_189",
+    "user_220",
+    "user_1581",
+    "user_1754",
+    "user_2481",
+    "user_2627",
+    "user_2408",
+    "user_3331",
+    "user_1760",
+    "user_4161",
+    "user_1262",
+    "user_4110",
+    "user_2108",
+    "user_2806",
+    "user_3018",
+    "user_2178"
+   ],
+   "seed_count": 33,
+   "total_cost": 29373.78,
+   "expected_spread": 36.515,
+   "confidence_interval": [
+    36.0931,
+    36.9369
+   ],
+   "simulation_count": 200,
+   "random_seed": 2026,
+   "leader": null,
+   "total_matches": null,
+   "dataset_version": "2.0.0+8695079e134d"
+  },
+  {
+   "run_id": "1246c0c0362942888dd340e218a27dbb",
+   "kind": "optimization",
+   "algorithm": "blii",
+   "status": "completed",
+   "job_id": null,
+   "created_at": "2026-12-08T23:42:49+00:00",
+   "finished_at": "2026-12-08T23:42:49+00:00",
+   "error": null,
+   "budget": 30000.0,
+   "seed_ids": [
+    "user_3552",
+    "user_3983",
+    "user_1093",
+    "user_2294",
+    "user_795",
+    "user_487",
+    "user_1850",
+    "user_102",
+    "user_4494",
+    "user_3855",
+    "user_2293",
+    "user_3433",
+    "user_1714",
+    "user_315",
+    "user_3648",
+    "user_1456",
+    "user_4462",
+    "user_189",
+    "user_220",
+    "user_1581",
+    "user_1754",
+    "user_2481",
+    "user_2627",
+    "user_2408",
+    "user_3331",
+    "user_1760",
+    "user_4161",
+    "user_1262",
+    "user_4110",
+    "user_2108",
+    "user_2806",
+    "user_3018",
+    "user_2178"
+   ],
+   "seed_count": 33,
+   "total_cost": 29373.78,
+   "expected_spread": 36.308,
+   "confidence_interval": [
+    36.1214,
+    36.4946
+   ],
+   "simulation_count": 1000,
+   "random_seed": 2026,
+   "leader": null,
+   "total_matches": null,
+   "dataset_version": "2.0.0+8695079e134d"
+  },
+  {
+   "run_id": "c7dd236435294adca7fa042b7b87e1a5",
+   "kind": "optimization",
+   "algorithm": "celf",
+   "status": "completed",
+   "job_id": null,
+   "created_at": "2026-12-08T23:42:49+00:00",
+   "finished_at": "2026-12-08T23:42:49+00:00",
+   "error": null,
+   "budget": 30000.0,
+   "seed_ids": [
+    "user_3552",
+    "user_3983",
+    "user_1093",
+    "user_2294",
+    "user_795",
+    "user_487",
+    "user_1850",
+    "user_102",
+    "user_4494",
+    "user_3855",
+    "user_2293",
+    "user_3433",
+    "user_1714",
+    "user_315",
+    "user_3648",
+    "user_1456",
+    "user_4462",
+    "user_189",
+    "user_220",
+    "user_1581",
+    "user_1754",
+    "user_2481",
+    "user_2627",
+    "user_2408",
+    "user_3331",
+    "user_1760",
+    "user_4161",
+    "user_1262",
+    "user_4110",
+    "user_2108",
+    "user_2806",
+    "user_3018",
+    "user_2178"
+   ],
+   "seed_count": 33,
+   "total_cost": 29373.78,
+   "expected_spread": 36.308,
+   "confidence_interval": [
+    36.1214,
+    36.4946
+   ],
+   "simulation_count": 1000,
+   "random_seed": 2026,
+   "leader": null,
+   "total_matches": null,
+   "dataset_version": "2.0.0+8695079e134d"
+  }
+ ]
+}

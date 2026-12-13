@@ -1,0 +1,4353 @@
+{
+ "dataset_version": "2.0.0+8695079e134d",
+ "modularity": 0.46399,
+ "count": 108,
+ "distribution": {
+  "communities": 108,
+  "largest": 204,
+  "smallest": 1,
+  "sizes_desc": [
+   204,
+   196,
+   178,
+   174,
+   161,
+   159,
+   154,
+   151,
+   147,
+   145,
+   140,
+   139,
+   136,
+   128,
+   122,
+   119,
+   119,
+   118,
+   117,
+   116,
+   113,
+   111,
+   107,
+   106,
+   103,
+   101,
+   96,
+   94,
+   87,
+   85,
+   79,
+   74,
+   68,
+   68,
+   66,
+   64,
+   53,
+   32,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "histogram": {
+   "1": 70,
+   "20-49": 1,
+   "50-99": 11,
+   "100+": 26
+  }
+ },
+ "page": 1,
+ "page_size": 200,
+ "items": [
+  {
+   "community_id": 0,
+   "size": 204,
+   "active_members": 194,
+   "internal_edges": 389,
+   "edges_out_of_community": 541,
+   "edges_into_community": 480,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 121,
+     "share": 0.5931
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 23,
+     "share": 0.1127
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 17,
+     "share": 0.0833
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 48,
+     "share": 0.2353
+    },
+    {
+     "value": "Payments",
+     "count": 37,
+     "share": 0.1814
+    },
+    {
+     "value": "WealthTech",
+     "count": 36,
+     "share": 0.1765
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 96,
+     "share": 0.4706
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 38,
+     "share": 0.1863
+    },
+    {
+     "value": "Newsletter",
+     "count": 28,
+     "share": 0.1373
+    }
+   ]
+  },
+  {
+   "community_id": 1,
+   "size": 196,
+   "active_members": 185,
+   "internal_edges": 339,
+   "edges_out_of_community": 503,
+   "edges_into_community": 441,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 125,
+     "share": 0.6378
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 17,
+     "share": 0.0867
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 15,
+     "share": 0.0765
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 51,
+     "share": 0.2602
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 38,
+     "share": 0.1939
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 36,
+     "share": 0.1837
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 88,
+     "share": 0.449
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 51,
+     "share": 0.2602
+    },
+    {
+     "value": "Newsletter",
+     "count": 24,
+     "share": 0.1224
+    }
+   ]
+  },
+  {
+   "community_id": 2,
+   "size": 178,
+   "active_members": 174,
+   "internal_edges": 311,
+   "edges_out_of_community": 446,
+   "edges_into_community": 430,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 86,
+     "share": 0.4831
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 24,
+     "share": 0.1348
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 17,
+     "share": 0.0955
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Infrastructure",
+     "count": 35,
+     "share": 0.1966
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 29,
+     "share": 0.1629
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 22,
+     "share": 0.1236
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 75,
+     "share": 0.4213
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 41,
+     "share": 0.2303
+    },
+    {
+     "value": "YouTube",
+     "count": 23,
+     "share": 0.1292
+    }
+   ]
+  },
+  {
+   "community_id": 3,
+   "size": 174,
+   "active_members": 167,
+   "internal_edges": 304,
+   "edges_out_of_community": 409,
+   "edges_into_community": 464,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 95,
+     "share": 0.546
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 21,
+     "share": 0.1207
+    },
+    {
+     "value": "FinTech",
+     "count": 19,
+     "share": 0.1092
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 37,
+     "share": 0.2126
+    },
+    {
+     "value": "Generative AI",
+     "count": 33,
+     "share": 0.1897
+    },
+    {
+     "value": "Machine Learning",
+     "count": 25,
+     "share": 0.1437
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 94,
+     "share": 0.5402
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 24,
+     "share": 0.1379
+    },
+    {
+     "value": "Newsletter",
+     "count": 24,
+     "share": 0.1379
+    }
+   ]
+  },
+  {
+   "community_id": 4,
+   "size": 161,
+   "active_members": 158,
+   "internal_edges": 285,
+   "edges_out_of_community": 355,
+   "edges_into_community": 400,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 51,
+     "share": 0.3168
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 27,
+     "share": 0.1677
+    },
+    {
+     "value": "FinTech",
+     "count": 23,
+     "share": 0.1429
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 20,
+     "share": 0.1242
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 19,
+     "share": 0.118
+    },
+    {
+     "value": "People Analytics",
+     "count": 15,
+     "share": 0.0932
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 78,
+     "share": 0.4845
+    },
+    {
+     "value": "Newsletter",
+     "count": 24,
+     "share": 0.1491
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 24,
+     "share": 0.1491
+    }
+   ]
+  },
+  {
+   "community_id": 5,
+   "size": 159,
+   "active_members": 155,
+   "internal_edges": 269,
+   "edges_out_of_community": 368,
+   "edges_into_community": 376,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 68,
+     "share": 0.4277
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 41,
+     "share": 0.2579
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 17,
+     "share": 0.1069
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 27,
+     "share": 0.1698
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 21,
+     "share": 0.1321
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 20,
+     "share": 0.1258
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 70,
+     "share": 0.4403
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 32,
+     "share": 0.2013
+    },
+    {
+     "value": "YouTube",
+     "count": 26,
+     "share": 0.1635
+    }
+   ]
+  },
+  {
+   "community_id": 6,
+   "size": 154,
+   "active_members": 146,
+   "internal_edges": 268,
+   "edges_out_of_community": 333,
+   "edges_into_community": 351,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 49,
+     "share": 0.3182
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 28,
+     "share": 0.1818
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 20,
+     "share": 0.1299
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "B2B Content Marketing",
+     "count": 22,
+     "share": 0.1429
+    },
+    {
+     "value": "Marketing Automation",
+     "count": 17,
+     "share": 0.1104
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 12,
+     "share": 0.0779
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 70,
+     "share": 0.4545
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 31,
+     "share": 0.2013
+    },
+    {
+     "value": "Newsletter",
+     "count": 25,
+     "share": 0.1623
+    }
+   ]
+  },
+  {
+   "community_id": 7,
+   "size": 151,
+   "active_members": 149,
+   "internal_edges": 252,
+   "edges_out_of_community": 337,
+   "edges_into_community": 359,
+   "top_industries": [
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 33,
+     "share": 0.2185
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 31,
+     "share": 0.2053
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 30,
+     "share": 0.1987
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Logistics Automation",
+     "count": 19,
+     "share": 0.1258
+    },
+    {
+     "value": "Generative AI",
+     "count": 15,
+     "share": 0.0993
+    },
+    {
+     "value": "Supply Chain Analytics",
+     "count": 14,
+     "share": 0.0927
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 70,
+     "share": 0.4636
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 29,
+     "share": 0.1921
+    },
+    {
+     "value": "Newsletter",
+     "count": 21,
+     "share": 0.1391
+    }
+   ]
+  },
+  {
+   "community_id": 8,
+   "size": 147,
+   "active_members": 140,
+   "internal_edges": 257,
+   "edges_out_of_community": 372,
+   "edges_into_community": 336,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 50,
+     "share": 0.3401
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 24,
+     "share": 0.1633
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 23,
+     "share": 0.1565
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Payments",
+     "count": 19,
+     "share": 0.1293
+    },
+    {
+     "value": "WealthTech",
+     "count": 18,
+     "share": 0.1224
+    },
+    {
+     "value": "Digital Lending",
+     "count": 13,
+     "share": 0.0884
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 50,
+     "share": 0.3401
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 36,
+     "share": 0.2449
+    },
+    {
+     "value": "YouTube",
+     "count": 27,
+     "share": 0.1837
+    }
+   ]
+  },
+  {
+   "community_id": 9,
+   "size": 145,
+   "active_members": 139,
+   "internal_edges": 248,
+   "edges_out_of_community": 378,
+   "edges_into_community": 367,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 51,
+     "share": 0.3517
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 33,
+     "share": 0.2276
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 18,
+     "share": 0.1241
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 23,
+     "share": 0.1586
+    },
+    {
+     "value": "Identity & Access",
+     "count": 16,
+     "share": 0.1103
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 15,
+     "share": 0.1034
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 60,
+     "share": 0.4138
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 30,
+     "share": 0.2069
+    },
+    {
+     "value": "Newsletter",
+     "count": 21,
+     "share": 0.1448
+    }
+   ]
+  },
+  {
+   "community_id": 10,
+   "size": 140,
+   "active_members": 134,
+   "internal_edges": 244,
+   "edges_out_of_community": 361,
+   "edges_into_community": 334,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 55,
+     "share": 0.3929
+    },
+    {
+     "value": "FinTech",
+     "count": 24,
+     "share": 0.1714
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 23,
+     "share": 0.1643
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 21,
+     "share": 0.15
+    },
+    {
+     "value": "Generative AI",
+     "count": 21,
+     "share": 0.15
+    },
+    {
+     "value": "Payments",
+     "count": 13,
+     "share": 0.0929
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 66,
+     "share": 0.4714
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 27,
+     "share": 0.1929
+    },
+    {
+     "value": "YouTube",
+     "count": 18,
+     "share": 0.1286
+    }
+   ]
+  },
+  {
+   "community_id": 11,
+   "size": 139,
+   "active_members": 135,
+   "internal_edges": 236,
+   "edges_out_of_community": 378,
+   "edges_into_community": 327,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 44,
+     "share": 0.3165
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 42,
+     "share": 0.3022
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 14,
+     "share": 0.1007
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "WealthTech",
+     "count": 19,
+     "share": 0.1367
+    },
+    {
+     "value": "Demand Generation",
+     "count": 16,
+     "share": 0.1151
+    },
+    {
+     "value": "Marketing Automation",
+     "count": 16,
+     "share": 0.1151
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 56,
+     "share": 0.4029
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 33,
+     "share": 0.2374
+    },
+    {
+     "value": "YouTube",
+     "count": 22,
+     "share": 0.1583
+    }
+   ]
+  },
+  {
+   "community_id": 12,
+   "size": 136,
+   "active_members": 129,
+   "internal_edges": 223,
+   "edges_out_of_community": 316,
+   "edges_into_community": 324,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 38,
+     "share": 0.2794
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 33,
+     "share": 0.2426
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 22,
+     "share": 0.1618
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Identity & Access",
+     "count": 18,
+     "share": 0.1324
+    },
+    {
+     "value": "Machine Learning",
+     "count": 16,
+     "share": 0.1176
+    },
+    {
+     "value": "Cloud Security",
+     "count": 13,
+     "share": 0.0956
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 57,
+     "share": 0.4191
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 38,
+     "share": 0.2794
+    },
+    {
+     "value": "Newsletter",
+     "count": 18,
+     "share": 0.1324
+    }
+   ]
+  },
+  {
+   "community_id": 13,
+   "size": 128,
+   "active_members": 122,
+   "internal_edges": 205,
+   "edges_out_of_community": 265,
+   "edges_into_community": 280,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 54,
+     "share": 0.4219
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 21,
+     "share": 0.1641
+    },
+    {
+     "value": "FinTech",
+     "count": 16,
+     "share": 0.125
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "B2B Content Marketing",
+     "count": 28,
+     "share": 0.2188
+    },
+    {
+     "value": "Marketing Automation",
+     "count": 16,
+     "share": 0.125
+    },
+    {
+     "value": "People Analytics",
+     "count": 11,
+     "share": 0.0859
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 62,
+     "share": 0.4844
+    },
+    {
+     "value": "Newsletter",
+     "count": 20,
+     "share": 0.1562
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 20,
+     "share": 0.1562
+    }
+   ]
+  },
+  {
+   "community_id": 14,
+   "size": 122,
+   "active_members": 113,
+   "internal_edges": 211,
+   "edges_out_of_community": 320,
+   "edges_into_community": 306,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 46,
+     "share": 0.377
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 27,
+     "share": 0.2213
+    },
+    {
+     "value": "FinTech",
+     "count": 18,
+     "share": 0.1475
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Identity & Access",
+     "count": 19,
+     "share": 0.1557
+    },
+    {
+     "value": "Cloud Security",
+     "count": 14,
+     "share": 0.1148
+    },
+    {
+     "value": "Application Security",
+     "count": 13,
+     "share": 0.1066
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 47,
+     "share": 0.3852
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 27,
+     "share": 0.2213
+    },
+    {
+     "value": "YouTube",
+     "count": 17,
+     "share": 0.1393
+    }
+   ]
+  },
+  {
+   "community_id": 15,
+   "size": 119,
+   "active_members": 115,
+   "internal_edges": 201,
+   "edges_out_of_community": 320,
+   "edges_into_community": 299,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 65,
+     "share": 0.5462
+    },
+    {
+     "value": "FinTech",
+     "count": 14,
+     "share": 0.1176
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 11,
+     "share": 0.0924
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 24,
+     "share": 0.2017
+    },
+    {
+     "value": "Machine Learning",
+     "count": 22,
+     "share": 0.1849
+    },
+    {
+     "value": "Generative AI",
+     "count": 19,
+     "share": 0.1597
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 63,
+     "share": 0.5294
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 22,
+     "share": 0.1849
+    },
+    {
+     "value": "Podcast",
+     "count": 14,
+     "share": 0.1176
+    }
+   ]
+  },
+  {
+   "community_id": 16,
+   "size": 119,
+   "active_members": 114,
+   "internal_edges": 205,
+   "edges_out_of_community": 273,
+   "edges_into_community": 293,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 67,
+     "share": 0.563
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 13,
+     "share": 0.1092
+    },
+    {
+     "value": "FinTech",
+     "count": 13,
+     "share": 0.1092
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 25,
+     "share": 0.2101
+    },
+    {
+     "value": "B2B Content Marketing",
+     "count": 23,
+     "share": 0.1933
+    },
+    {
+     "value": "Demand Generation",
+     "count": 19,
+     "share": 0.1597
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 49,
+     "share": 0.4118
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 19,
+     "share": 0.1597
+    },
+    {
+     "value": "Podcast",
+     "count": 18,
+     "share": 0.1513
+    }
+   ]
+  },
+  {
+   "community_id": 17,
+   "size": 118,
+   "active_members": 114,
+   "internal_edges": 181,
+   "edges_out_of_community": 271,
+   "edges_into_community": 261,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 25,
+     "share": 0.2119
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 22,
+     "share": 0.1864
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 21,
+     "share": 0.178
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Machine Learning",
+     "count": 14,
+     "share": 0.1186
+    },
+    {
+     "value": "Demand Generation",
+     "count": 12,
+     "share": 0.1017
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 10,
+     "share": 0.0847
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 52,
+     "share": 0.4407
+    },
+    {
+     "value": "YouTube",
+     "count": 23,
+     "share": 0.1949
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 19,
+     "share": 0.161
+    }
+   ]
+  },
+  {
+   "community_id": 18,
+   "size": 117,
+   "active_members": 112,
+   "internal_edges": 198,
+   "edges_out_of_community": 300,
+   "edges_into_community": 281,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 25,
+     "share": 0.2137
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 22,
+     "share": 0.188
+    },
+    {
+     "value": "FinTech",
+     "count": 22,
+     "share": 0.188
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 10,
+     "share": 0.0855
+    },
+    {
+     "value": "Supply Chain Analytics",
+     "count": 10,
+     "share": 0.0855
+    },
+    {
+     "value": "Identity & Access",
+     "count": 9,
+     "share": 0.0769
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 57,
+     "share": 0.4872
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 28,
+     "share": 0.2393
+    },
+    {
+     "value": "Newsletter",
+     "count": 13,
+     "share": 0.1111
+    }
+   ]
+  },
+  {
+   "community_id": 19,
+   "size": 116,
+   "active_members": 108,
+   "internal_edges": 185,
+   "edges_out_of_community": 209,
+   "edges_into_community": 284,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 59,
+     "share": 0.5086
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 17,
+     "share": 0.1466
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 11,
+     "share": 0.0948
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Security",
+     "count": 23,
+     "share": 0.1983
+    },
+    {
+     "value": "Application Security",
+     "count": 19,
+     "share": 0.1638
+    },
+    {
+     "value": "Identity & Access",
+     "count": 17,
+     "share": 0.1466
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 45,
+     "share": 0.3879
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 25,
+     "share": 0.2155
+    },
+    {
+     "value": "Podcast",
+     "count": 17,
+     "share": 0.1466
+    }
+   ]
+  },
+  {
+   "community_id": 20,
+   "size": 113,
+   "active_members": 111,
+   "internal_edges": 187,
+   "edges_out_of_community": 293,
+   "edges_into_community": 251,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 28,
+     "share": 0.2478
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 20,
+     "share": 0.177
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 14,
+     "share": 0.1239
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 16,
+     "share": 0.1416
+    },
+    {
+     "value": "People Analytics",
+     "count": 12,
+     "share": 0.1062
+    },
+    {
+     "value": "B2B Content Marketing",
+     "count": 9,
+     "share": 0.0796
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 48,
+     "share": 0.4248
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 26,
+     "share": 0.2301
+    },
+    {
+     "value": "YouTube",
+     "count": 17,
+     "share": 0.1504
+    }
+   ]
+  },
+  {
+   "community_id": 21,
+   "size": 111,
+   "active_members": 106,
+   "internal_edges": 190,
+   "edges_out_of_community": 266,
+   "edges_into_community": 264,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 29,
+     "share": 0.2613
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 25,
+     "share": 0.2252
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 16,
+     "share": 0.1441
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "B2B Content Marketing",
+     "count": 14,
+     "share": 0.1261
+    },
+    {
+     "value": "Data Engineering",
+     "count": 11,
+     "share": 0.0991
+    },
+    {
+     "value": "Marketing Automation",
+     "count": 10,
+     "share": 0.0901
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 56,
+     "share": 0.5045
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 26,
+     "share": 0.2342
+    },
+    {
+     "value": "Podcast",
+     "count": 11,
+     "share": 0.0991
+    }
+   ]
+  },
+  {
+   "community_id": 22,
+   "size": 107,
+   "active_members": 101,
+   "internal_edges": 175,
+   "edges_out_of_community": 269,
+   "edges_into_community": 266,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 24,
+     "share": 0.2243
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 21,
+     "share": 0.1963
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 17,
+     "share": 0.1589
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 12,
+     "share": 0.1121
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 11,
+     "share": 0.1028
+    },
+    {
+     "value": "Data Engineering",
+     "count": 10,
+     "share": 0.0935
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 50,
+     "share": 0.4673
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 20,
+     "share": 0.1869
+    },
+    {
+     "value": "Podcast",
+     "count": 14,
+     "share": 0.1308
+    }
+   ]
+  },
+  {
+   "community_id": 23,
+   "size": 106,
+   "active_members": 103,
+   "internal_edges": 188,
+   "edges_out_of_community": 275,
+   "edges_into_community": 261,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 51,
+     "share": 0.4811
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 14,
+     "share": 0.1321
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 10,
+     "share": 0.0943
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 21,
+     "share": 0.1981
+    },
+    {
+     "value": "Machine Learning",
+     "count": 15,
+     "share": 0.1415
+    },
+    {
+     "value": "Data Engineering",
+     "count": 15,
+     "share": 0.1415
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 53,
+     "share": 0.5
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 22,
+     "share": 0.2075
+    },
+    {
+     "value": "YouTube",
+     "count": 16,
+     "share": 0.1509
+    }
+   ]
+  },
+  {
+   "community_id": 24,
+   "size": 103,
+   "active_members": 97,
+   "internal_edges": 153,
+   "edges_out_of_community": 251,
+   "edges_into_community": 211,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 24,
+     "share": 0.233
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 21,
+     "share": 0.2039
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 21,
+     "share": 0.2039
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 10,
+     "share": 0.0971
+    },
+    {
+     "value": "WealthTech",
+     "count": 10,
+     "share": 0.0971
+    },
+    {
+     "value": "B2B Content Marketing",
+     "count": 9,
+     "share": 0.0874
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 44,
+     "share": 0.4272
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 22,
+     "share": 0.2136
+    },
+    {
+     "value": "YouTube",
+     "count": 20,
+     "share": 0.1942
+    }
+   ]
+  },
+  {
+   "community_id": 25,
+   "size": 101,
+   "active_members": 97,
+   "internal_edges": 164,
+   "edges_out_of_community": 228,
+   "edges_into_community": 268,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 23,
+     "share": 0.2277
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 16,
+     "share": 0.1584
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 14,
+     "share": 0.1386
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 9,
+     "share": 0.0891
+    },
+    {
+     "value": "Talent Acquisition",
+     "count": 8,
+     "share": 0.0792
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 7,
+     "share": 0.0693
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 49,
+     "share": 0.4851
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 22,
+     "share": 0.2178
+    },
+    {
+     "value": "YouTube",
+     "count": 14,
+     "share": 0.1386
+    }
+   ]
+  },
+  {
+   "community_id": 26,
+   "size": 96,
+   "active_members": 94,
+   "internal_edges": 149,
+   "edges_out_of_community": 207,
+   "edges_into_community": 208,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 41,
+     "share": 0.4271
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 14,
+     "share": 0.1458
+    },
+    {
+     "value": "FinTech",
+     "count": 13,
+     "share": 0.1354
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 20,
+     "share": 0.2083
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 13,
+     "share": 0.1354
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 8,
+     "share": 0.0833
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 47,
+     "share": 0.4896
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 21,
+     "share": 0.2188
+    },
+    {
+     "value": "YouTube",
+     "count": 14,
+     "share": 0.1458
+    }
+   ]
+  },
+  {
+   "community_id": 27,
+   "size": 94,
+   "active_members": 92,
+   "internal_edges": 155,
+   "edges_out_of_community": 251,
+   "edges_into_community": 252,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 24,
+     "share": 0.2553
+    },
+    {
+     "value": "FinTech",
+     "count": 20,
+     "share": 0.2128
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 19,
+     "share": 0.2021
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 11,
+     "share": 0.117
+    },
+    {
+     "value": "Logistics Automation",
+     "count": 11,
+     "share": 0.117
+    },
+    {
+     "value": "Generative AI",
+     "count": 8,
+     "share": 0.0851
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 30,
+     "share": 0.3191
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 22,
+     "share": 0.234
+    },
+    {
+     "value": "Newsletter",
+     "count": 21,
+     "share": 0.2234
+    }
+   ]
+  },
+  {
+   "community_id": 28,
+   "size": 87,
+   "active_members": 82,
+   "internal_edges": 134,
+   "edges_out_of_community": 169,
+   "edges_into_community": 202,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 25,
+     "share": 0.2874
+    },
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 19,
+     "share": 0.2184
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 16,
+     "share": 0.1839
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Supply Chain Analytics",
+     "count": 17,
+     "share": 0.1954
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 11,
+     "share": 0.1264
+    },
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 9,
+     "share": 0.1034
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 45,
+     "share": 0.5172
+    },
+    {
+     "value": "YouTube",
+     "count": 15,
+     "share": 0.1724
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 12,
+     "share": 0.1379
+    }
+   ]
+  },
+  {
+   "community_id": 29,
+   "size": 85,
+   "active_members": 82,
+   "internal_edges": 128,
+   "edges_out_of_community": 155,
+   "edges_into_community": 192,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 20,
+     "share": 0.2353
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 17,
+     "share": 0.2
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 17,
+     "share": 0.2
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 9,
+     "share": 0.1059
+    },
+    {
+     "value": "Generative AI",
+     "count": 9,
+     "share": 0.1059
+    },
+    {
+     "value": "Identity & Access",
+     "count": 8,
+     "share": 0.0941
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 44,
+     "share": 0.5176
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 13,
+     "share": 0.1529
+    },
+    {
+     "value": "YouTube",
+     "count": 10,
+     "share": 0.1176
+    }
+   ]
+  },
+  {
+   "community_id": 30,
+   "size": 79,
+   "active_members": 74,
+   "internal_edges": 128,
+   "edges_out_of_community": 182,
+   "edges_into_community": 196,
+   "top_industries": [
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 22,
+     "share": 0.2785
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 16,
+     "share": 0.2025
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 13,
+     "share": 0.1646
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Logistics Automation",
+     "count": 12,
+     "share": 0.1519
+    },
+    {
+     "value": "Supply Chain Analytics",
+     "count": 10,
+     "share": 0.1266
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 8,
+     "share": 0.1013
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 38,
+     "share": 0.481
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 14,
+     "share": 0.1772
+    },
+    {
+     "value": "Newsletter",
+     "count": 12,
+     "share": 0.1519
+    }
+   ]
+  },
+  {
+   "community_id": 31,
+   "size": 74,
+   "active_members": 70,
+   "internal_edges": 116,
+   "edges_out_of_community": 156,
+   "edges_into_community": 176,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 20,
+     "share": 0.2703
+    },
+    {
+     "value": "FinTech",
+     "count": 20,
+     "share": 0.2703
+    },
+    {
+     "value": "Cybersecurity",
+     "count": 11,
+     "share": 0.1486
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "WealthTech",
+     "count": 8,
+     "share": 0.1081
+    },
+    {
+     "value": "Digital Lending",
+     "count": 8,
+     "share": 0.1081
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 8,
+     "share": 0.1081
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 30,
+     "share": 0.4054
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 15,
+     "share": 0.2027
+    },
+    {
+     "value": "Newsletter",
+     "count": 11,
+     "share": 0.1486
+    }
+   ]
+  },
+  {
+   "community_id": 32,
+   "size": 68,
+   "active_members": 67,
+   "internal_edges": 98,
+   "edges_out_of_community": 158,
+   "edges_into_community": 183,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 21,
+     "share": 0.3088
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 11,
+     "share": 0.1618
+    },
+    {
+     "value": "FinTech",
+     "count": 10,
+     "share": 0.1471
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "People Analytics",
+     "count": 16,
+     "share": 0.2353
+    },
+    {
+     "value": "Supply Chain Analytics",
+     "count": 6,
+     "share": 0.0882
+    },
+    {
+     "value": "Cloud Security",
+     "count": 6,
+     "share": 0.0882
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 33,
+     "share": 0.4853
+    },
+    {
+     "value": "Newsletter",
+     "count": 13,
+     "share": 0.1912
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 12,
+     "share": 0.1765
+    }
+   ]
+  },
+  {
+   "community_id": 33,
+   "size": 68,
+   "active_members": 60,
+   "internal_edges": 109,
+   "edges_out_of_community": 167,
+   "edges_into_community": 157,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 24,
+     "share": 0.3529
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 12,
+     "share": 0.1765
+    },
+    {
+     "value": "FinTech",
+     "count": 11,
+     "share": 0.1618
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Machine Learning",
+     "count": 15,
+     "share": 0.2206
+    },
+    {
+     "value": "Demand Generation",
+     "count": 7,
+     "share": 0.1029
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 6,
+     "share": 0.0882
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 28,
+     "share": 0.4118
+    },
+    {
+     "value": "YouTube",
+     "count": 14,
+     "share": 0.2059
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 11,
+     "share": 0.1618
+    }
+   ]
+  },
+  {
+   "community_id": 34,
+   "size": 66,
+   "active_members": 62,
+   "internal_edges": 109,
+   "edges_out_of_community": 172,
+   "edges_into_community": 148,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 22,
+     "share": 0.3333
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 21,
+     "share": 0.3182
+    },
+    {
+     "value": "FinTech",
+     "count": 7,
+     "share": 0.1061
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 10,
+     "share": 0.1515
+    },
+    {
+     "value": "Data Engineering",
+     "count": 9,
+     "share": 0.1364
+    },
+    {
+     "value": "Machine Learning",
+     "count": 7,
+     "share": 0.1061
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 32,
+     "share": 0.4848
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 10,
+     "share": 0.1515
+    },
+    {
+     "value": "Newsletter",
+     "count": 9,
+     "share": 0.1364
+    }
+   ]
+  },
+  {
+   "community_id": 35,
+   "size": 64,
+   "active_members": 61,
+   "internal_edges": 101,
+   "edges_out_of_community": 107,
+   "edges_into_community": 150,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 33,
+     "share": 0.5156
+    },
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 12,
+     "share": 0.1875
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 11,
+     "share": 0.1719
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 18,
+     "share": 0.2812
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 8,
+     "share": 0.125
+    },
+    {
+     "value": "Talent Acquisition",
+     "count": 7,
+     "share": 0.1094
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 30,
+     "share": 0.4688
+    },
+    {
+     "value": "X (Twitter)",
+     "count": 16,
+     "share": 0.25
+    },
+    {
+     "value": "Newsletter",
+     "count": 9,
+     "share": 0.1406
+    }
+   ]
+  },
+  {
+   "community_id": 36,
+   "size": 53,
+   "active_members": 52,
+   "internal_edges": 87,
+   "edges_out_of_community": 153,
+   "edges_into_community": 115,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 14,
+     "share": 0.2642
+    },
+    {
+     "value": "FinTech",
+     "count": 9,
+     "share": 0.1698
+    },
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 9,
+     "share": 0.1698
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 10,
+     "share": 0.1887
+    },
+    {
+     "value": "Marketing Automation",
+     "count": 5,
+     "share": 0.0943
+    },
+    {
+     "value": "Payments",
+     "count": 5,
+     "share": 0.0943
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 31,
+     "share": 0.5849
+    },
+    {
+     "value": "Podcast",
+     "count": 8,
+     "share": 0.1509
+    },
+    {
+     "value": "YouTube",
+     "count": 6,
+     "share": 0.1132
+    }
+   ]
+  },
+  {
+   "community_id": 37,
+   "size": 32,
+   "active_members": 29,
+   "internal_edges": 48,
+   "edges_out_of_community": 65,
+   "edges_into_community": 86,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 22,
+     "share": 0.6875
+    },
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 3,
+     "share": 0.0938
+    },
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 3,
+     "share": 0.0938
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 10,
+     "share": 0.3125
+    },
+    {
+     "value": "Cloud Infrastructure",
+     "count": 8,
+     "share": 0.25
+    },
+    {
+     "value": "SaaS Growth",
+     "count": 4,
+     "share": 0.125
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 14,
+     "share": 0.4375
+    },
+    {
+     "value": "Newsletter",
+     "count": 6,
+     "share": 0.1875
+    },
+    {
+     "value": "Podcast",
+     "count": 4,
+     "share": 0.125
+    }
+   ]
+  },
+  {
+   "community_id": 38,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "B2B Content Marketing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 39,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 40,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 41,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Logistics Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 42,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Newsletter",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 43,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Identity & Access",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 44,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Supply Chain Analytics",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 45,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 46,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 47,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 48,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 49,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 50,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 51,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 52,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Payments",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 53,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 54,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Infrastructure",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 55,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "B2B Content Marketing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 56,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Infrastructure",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Newsletter",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 57,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Security",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 58,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 59,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 60,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "WealthTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 61,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 62,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 63,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Infrastructure",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 64,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Cloud Infrastructure",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Newsletter",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 65,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 66,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "People Analytics",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 67,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 68,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 69,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 70,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 71,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 72,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 73,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 74,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 75,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 76,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 77,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 78,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 79,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 80,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 81,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 82,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Machine Learning",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 83,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 84,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 85,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Payments",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 86,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Identity & Access",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 87,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 88,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Payments",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Newsletter",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 89,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Talent Acquisition",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 90,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 91,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 92,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "DevOps & Platform Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "YouTube",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 93,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 94,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 95,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Generative AI",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 96,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Machine Learning",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 97,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Newsletter",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 98,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Supply Chain & Logistics Tech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Supply Chain Analytics",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 99,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Digital Lending",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 100,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "Podcast",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 101,
+   "size": 1,
+   "active_members": 1,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Artificial Intelligence & Data",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Data Engineering",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 102,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "HR Tech & Future of Work",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "People Analytics",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 103,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "FinTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Payments",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 104,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Demand Generation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 105,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Cybersecurity",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Application Security",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "LinkedIn",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 106,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "Digital Marketing & MarTech",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "Marketing Automation",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  {
+   "community_id": 107,
+   "size": 1,
+   "active_members": 0,
+   "internal_edges": 0,
+   "edges_out_of_community": 0,
+   "edges_into_community": 0,
+   "top_industries": [
+    {
+     "value": "SaaS & Cloud Computing",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_niches": [
+    {
+     "value": "SaaS Growth",
+     "count": 1,
+     "share": 1.0
+    }
+   ],
+   "top_platforms": [
+    {
+     "value": "X (Twitter)",
+     "count": 1,
+     "share": 1.0
+    }
+   ]
+  }
+ ],
+ "metadata": {
+  "seed": 42,
+  "resolution": 1.0,
+  "weighted": true,
+  "weight": "p(u,v) + p(v,u)",
+  "modularity": 0.46399,
+  "communities": 108,
+  "id_order": "0 = largest community"
+ }
+}

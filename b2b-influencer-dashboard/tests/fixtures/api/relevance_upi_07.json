@@ -1,0 +1,59 @@
+{
+ "method": "B2B taxonomy and keyword matching over each creator's niche and industry labels (token normalisation, longest-phrase matching, configurable synonym vocabulary). No language model, no embeddings, no sentiment model.",
+ "query": {
+  "keywords": [
+   "UPI",
+   "quantum computing"
+  ],
+  "ignored_terms": [],
+  "unmatched_keywords": [
+   "quantum computing"
+  ],
+  "keyword_terms": [
+   {
+    "term": "UPI",
+    "phrase": "upi",
+    "kind": "niche_synonym",
+    "target": "Payments",
+    "strength": 0.85
+   }
+  ],
+  "resolved_niches": [],
+  "resolved_industries": [],
+  "campaign_text_supplied": false,
+  "campaign_text_terms": []
+ },
+ "component_weights": {
+  "keywords": 1.0
+ },
+ "final_weights": {
+  "keyword_relevance": 1.0
+ },
+ "min_score": 0.7,
+ "top_n": 5,
+ "active_only": true,
+ "tie_break": "expected_spread",
+ "total_scored": 228,
+ "excluded_inactive": 12,
+ "excluded_below_threshold": 216,
+ "total_matches": 0,
+ "items": [],
+ "capabilities": {
+  "keyword_relevance": {
+   "available": true,
+   "reason": "Taxonomy matching over each creator's niche and industry labels with a configurable B2B vocabulary."
+  },
+  "semantic_similarity": {
+   "available": false,
+   "reason": "No descriptive creator text (bios, posts or niche descriptions) exists in the dataset, so there is nothing to embed. Relevance uses exact taxonomy and keyword matching only."
+  },
+  "sentiment": {
+   "available": false,
+   "reason": "The dataset contains no posts, messages, comments or reviews. Sentiment cannot be measured from engagement or response-rate numbers, so none is reported."
+  }
+ },
+ "vocabulary_version": "b2b-vocab-1.0",
+ "dataset_version": "2.0.0+8695079e134d",
+ "message": "228 creators matched, but none passed the filters (below min_score 0.7: 216; inactive excluded: 12).",
+ "note": "The dataset contains no bios, posts, messages, comments or reviews, so every creator in the same niche receives the same relevance score; tie_break orders them without changing the score. Semantic similarity and sentiment are reported as unavailable instead of being estimated."
+}

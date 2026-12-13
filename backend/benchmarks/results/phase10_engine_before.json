@@ -1,0 +1,170 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "cpus": 2
+  },
+  "runs": [
+    {
+      "label": "committed dataset",
+      "nodes": 4500,
+      "edges": 18009,
+      "startup": {
+        "csv_read_s": 0.18238933299998905,
+        "load_validate_build_s": 0.4944303569999988,
+        "graph_construction_s": 0.15952680600000235,
+        "spread_engine_compile_s": 0.01102438999998867,
+        "singleton_spread_all_nodes_s": 0.1838870220000075,
+        "analytics_total_s": 7.402521077000003,
+        "analytics_weighted_graph_s": 0.0237,
+        "analytics_degree_s": 0.0259,
+        "analytics_pagerank_s": 0.0813,
+        "analytics_betweenness_weighted_s": 2.3856,
+        "analytics_betweenness_unweighted_s": 1.1109,
+        "analytics_closeness_s": 1.5957,
+        "analytics_closeness_weighted_s": 1.6647,
+        "analytics_louvain_s": 0.4751
+      },
+      "optimizers_at_budget": {
+        "budget": 50000,
+        "results": {
+          "blii": {
+            "runtime_s": 0.3915373070000072,
+            "seeds": 91,
+            "expected_spread": 97.142,
+            "gain_evaluations": 5677
+          },
+          "celf": {
+            "runtime_s": 0.3346707190000018,
+            "seeds": 91,
+            "expected_spread": 97.142,
+            "gain_evaluations": 12722
+          },
+          "celf_pp": {
+            "runtime_s": 2.1196759420000006,
+            "seeds": 91,
+            "expected_spread": 97.142,
+            "gain_evaluations": 21141
+          },
+          "community": {
+            "runtime_s": 0.6993536979999959,
+            "seeds": 90,
+            "expected_spread": 95.907,
+            "gain_evaluations": 40654
+          },
+          "prefilter_celf": {
+            "runtime_s": 0.2141132460000108,
+            "seeds": 20,
+            "expected_spread": 30.58,
+            "gain_evaluations": 3809
+          },
+          "growth_recency": {
+            "runtime_s": 0.010970065999998724,
+            "seeds": 76,
+            "expected_spread": 85.373,
+            "gain_evaluations": 0
+          },
+          "greedy": {
+            "runtime_s": 7.309395942000009,
+            "seeds": 91,
+            "expected_spread": 97.142,
+            "gain_evaluations": 336909
+          }
+        }
+      },
+      "monte_carlo_celf_portfolio": {
+        "seeds": 91,
+        "vectorised_cold_500_s": 0.1143028839999971,
+        "vectorised_warm_500_s": 0.07964508999999964,
+        "reference_frontier_500_s": 0.017326068000002692,
+        "vectorised_mean": 96.928,
+        "reference_mean": 97.194,
+        "difference": -0.26600000000000534,
+        "combined_se": 0.2580456065701183,
+        "agree_within_4se": true,
+        "speedup_warm": 0.2175409432019321
+      },
+      "compare_all_seven_s": 12.379024415000004,
+      "celf_first_pass_baselines": {
+        "eligible_candidates": 4209,
+        "timed_sample": 300,
+        "legacy_edge_sum_first_pass_s_extrapolated": 20.604093374330017,
+        "naive_ic_frontier_first_pass_s_extrapolated": 1.2566365426600905,
+        "current_live_edge_first_pass_s_measured": 0.10213080399999797
+      }
+    },
+    {
+      "label": "generated 20000-node graph",
+      "nodes": 20000,
+      "edges": 79817,
+      "startup": {
+        "graph_construction_s": 0.40976704400000585,
+        "spread_engine_compile_s": 0.055763765999984116,
+        "singleton_spread_all_nodes_s": 0.9743043640000053,
+        "analytics_total_s": 103.60467072999998,
+        "analytics_weighted_graph_s": 0.2412,
+        "analytics_degree_s": 0.1281,
+        "analytics_pagerank_s": 0.0705,
+        "analytics_betweenness_weighted_s": 17.3965,
+        "analytics_betweenness_unweighted_s": 8.9547,
+        "analytics_closeness_s": 35.9627,
+        "analytics_closeness_weighted_s": 37.4085,
+        "analytics_louvain_s": 3.2058
+      },
+      "optimizers_at_budget": {
+        "budget": 50000,
+        "results": {
+          "blii": {
+            "runtime_s": 2.6587397450000196,
+            "seeds": 97,
+            "expected_spread": 115.152,
+            "gain_evaluations": 21862
+          },
+          "celf": {
+            "runtime_s": 1.6913450350000119,
+            "seeds": 97,
+            "expected_spread": 115.152,
+            "gain_evaluations": 56609
+          },
+          "celf_pp": {
+            "runtime_s": 11.808488470000015,
+            "seeds": 97,
+            "expected_spread": 115.152,
+            "gain_evaluations": 94282
+          },
+          "community": {
+            "runtime_s": 4.758361208999986,
+            "seeds": 97,
+            "expected_spread": 114.296,
+            "gain_evaluations": 246440
+          },
+          "prefilter_celf": {
+            "runtime_s": 0.9875582070000064,
+            "seeds": 24,
+            "expected_spread": 41.716,
+            "gain_evaluations": 16980
+          },
+          "growth_recency": {
+            "runtime_s": 0.055289147999985744,
+            "seeds": 96,
+            "expected_spread": 109.444,
+            "gain_evaluations": 0
+          }
+        }
+      },
+      "monte_carlo_celf_portfolio": {
+        "seeds": 97,
+        "vectorised_cold_500_s": 0.5082464660000028,
+        "vectorised_warm_500_s": 0.2655435279999665,
+        "reference_frontier_500_s": 0.026614461000008305,
+        "vectorised_mean": 115.534,
+        "reference_mean": 114.792,
+        "difference": 0.7420000000000044,
+        "combined_se": 0.5025657216814716,
+        "agree_within_4se": true,
+        "speedup_warm": 0.10022635912260555
+      }
+    }
+  ],
+  "total_benchmark_s": 196.29758439900002
+}

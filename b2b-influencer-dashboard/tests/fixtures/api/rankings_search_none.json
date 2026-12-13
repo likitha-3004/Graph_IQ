@@ -1,0 +1,26 @@
+{
+ "dataset_version": "2.0.0+8695079e134d",
+ "config_hash": "e28c9193961fce0e",
+ "rank_by": "influence_score",
+ "order": "desc",
+ "page": 1,
+ "page_size": 25,
+ "total": 0,
+ "pages": 1,
+ "filters": {
+  "active_only": true,
+  "industry": null,
+  "niche": null,
+  "community_id": null,
+  "search": "no-such-creator",
+  "min_cost": null,
+  "max_cost": null,
+  "min_influence_score": null
+ },
+ "score_weights": {
+  "pagerank": 0.5,
+  "betweenness": 0.3,
+  "out_degree": 0.2
+ },
+ "items": []
+}

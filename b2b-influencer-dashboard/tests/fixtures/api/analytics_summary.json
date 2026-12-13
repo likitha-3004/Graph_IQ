@@ -1,0 +1,80 @@
+{
+ "dataset_version": "2.0.0+8695079e134d",
+ "config": {
+  "pagerank_alpha": 0.85,
+  "pagerank_tol": 1e-10,
+  "pagerank_max_iter": 500,
+  "betweenness_k": 200,
+  "betweenness_seed": 42,
+  "louvain_seed": 42,
+  "louvain_resolution": 1.0,
+  "louvain_weighted": true,
+  "distance_epsilon": 1e-12,
+  "score_weights": {
+   "pagerank": 0.5,
+   "betweenness": 0.3,
+   "out_degree": 0.2
+  }
+ },
+ "config_hash": "e28c9193961fce0e",
+ "computed_at": "2026-12-09T18:57:19+00:00",
+ "nodes": 4500,
+ "edges": 18009,
+ "active_nodes": 4271,
+ "timings_s": {
+  "weighted_graph": 0.0272,
+  "total": 0.0657
+ },
+ "pagerank": {
+  "graph": "reversed (endorsement direction: follower -> followed)",
+  "weight": "p",
+  "alpha": 0.85,
+  "tol": 1e-10,
+  "max_iter": 500,
+  "dangling": "uniform redistribution",
+  "normalization": "sums to 1"
+ },
+ "betweenness": {
+  "weighted": {
+   "method": "sampled",
+   "k": 200,
+   "seed": 42,
+   "path_length": "-ln p (most probable path)",
+   "normalization": "1 / ((n-1)(n-2)), directed"
+  },
+  "unweighted": {
+   "method": "sampled",
+   "k": 200,
+   "seed": 42,
+   "path_length": "hop count",
+   "normalization": "1 / ((n-1)(n-2)), directed"
+  }
+ },
+ "closeness": {
+  "direction": "out (distances from the creator)",
+  "normalization": "Wasserman-Faust: (r/s) * (r/(n-1)), 0 if nothing reachable",
+  "weighted_distance": "-ln p"
+ },
+ "louvain": {
+  "seed": 42,
+  "resolution": 1.0,
+  "weighted": true,
+  "weight": "p(u,v) + p(v,u)",
+  "modularity": 0.46399,
+  "communities": 108,
+  "id_order": "0 = largest community"
+ },
+ "normalization": "min-max over all nodes for every score input",
+ "influence_score": {
+  "weights": {
+   "pagerank": 0.5,
+   "betweenness": 0.3,
+   "out_degree": 0.2
+  },
+  "type": "heuristic centrality score (not propagation spread)"
+ },
+ "expected_spread": {
+  "simulation_count": 200,
+  "random_seed": 101
+ }
+}

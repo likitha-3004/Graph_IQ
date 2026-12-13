@@ -1,0 +1,23 @@
+{
+ "seed_ids": [
+  "user_3153",
+  "user_618"
+ ],
+ "candidate_id": "user_4120",
+ "spread_without": 13.105,
+ "spread_with": 18.27,
+ "marginal_gain": 5.165,
+ "simulation_count": 200,
+ "random_seed": 2026,
+ "dataset_hash": "8695079e134d496a0c71f9c76e4877fa8d0c0bf3d93f9aff0ef359506402e02d",
+ "probability_model": {
+  "model": "independent_cascade",
+  "engine_version": "ic-engine-1.0",
+  "probability_attr": "influence_probability",
+  "overlap_adjustment": "none",
+  "overlap_attr": "audience_overlap",
+  "overlap_strength": 0.0,
+  "missing_policy": "error",
+  "model_hash": "bb889bf58ca61d08"
+ }
+}

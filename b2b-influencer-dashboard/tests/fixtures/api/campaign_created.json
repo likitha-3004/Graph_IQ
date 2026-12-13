@@ -1,0 +1,25 @@
+{
+ "campaign_id": "e1f278403e21448caa99625c63acc9b4",
+ "owner": "admin",
+ "name": "UPI checkout launch",
+ "description": "Payments creators",
+ "budget": 30000.0,
+ "config": {
+  "niche_filter": null,
+  "industry_filter": "FinTech",
+  "max_seeds": null,
+  "active_only": true,
+  "locked_seed_ids": [],
+  "keywords": [
+   "payments",
+   "upi"
+  ],
+  "algorithm": "celf"
+ },
+ "portfolio": [],
+ "portfolio_total_cost": 0.0,
+ "portfolio_run_id": null,
+ "created_at": "2026-12-08T23:42:49+00:00",
+ "updated_at": "2026-12-08T23:42:49+00:00",
+ "recent_runs": []
+}
